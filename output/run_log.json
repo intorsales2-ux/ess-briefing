@@ -194,5 +194,60 @@
   ],
   "mail": true,
   "finished": "02:25:19"
+ },
+ {
+  "date": "2026-12-04",
+  "issue_date": "2026-12-04",
+  "mode": "live",
+  "event": "schedule",
+  "schedule": "7 22 * * 0-4",
+  "started": "06:26:09",
+  "ok": true,
+  "collected": {
+   "kr": 79,
+   "global": 83,
+   "datacenter": 121,
+   "notice": 6
+  },
+  "candidates": {
+   "kr": 26,
+   "global": 18,
+   "datacenter": 12,
+   "notices": 6
+  },
+  "links": {
+   "by_id": 49,
+   "by_url": 0,
+   "dropped": 0
+  },
+  "cards": {
+   "SEC 01": 2,
+   "SEC 02": 2,
+   "SEC 03": 4,
+   "SEC 04": 2
+  },
+  "briefs": 8,
+  "fx": true,
+  "weekly": "주간 퀴즈 — 이번 주 지면 5문제(자체 확인용)",
+  "season": "christmas",
+  "notice": "",
+  "model": "claude-fable-5-2",
+  "model_note": "",
+  "usage": [
+   {
+    "label": "지면 원고 집필",
+    "in": 10087,
+    "out": 25421,
+    "stop": "end_turn"
+   },
+   {
+    "label": "주간 퀴즈 출제",
+    "in": 19325,
+    "out": 3382,
+    "stop": "end_turn"
+   }
+  ],
+  "mail": true,
+  "finished": "06:30:45"
  }
 ]
