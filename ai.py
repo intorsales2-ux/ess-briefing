@@ -304,4 +304,4 @@ url·u 자리에는 반드시 위 후보의 id만 적는다.
     hint = ("detail은 카드당 2문단·문단당 2문장으로 줄이고, SEC 03은 최대 3장·SEC 04는 최대 1장으로 하여 "
             "전체 분량을 30% 이상 압축하되 ")
     # 한도는 넉넉히 — 생각(thinking) 토큰도 이 한도에 포함된다. 과금은 실제 쓴 만큼만 된다.
-    return _call_json(prompt, max_tokens=48000, label="지면 원고 집필", retry_hint=hint)
+    return _call_json(prompt, max_tokens=64000, label="지면 원고 집필", retry_hint=hint)
