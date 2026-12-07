@@ -104,7 +104,17 @@ def build_live_data(cfg: dict, now: datetime, run: dict, rehearsal: bool = False
     articles = collectors.collect_news(cfg) + collectors.collect_kpx_notices(cfg)
     n_all = len(articles)
     articles, n_dup = dedup.filter_new(articles, dedup.load_seen())
-    payload, table = collectors.select_candidates(articles, cfg)
+    pool = collectors.candidate_pool(articles, cfg)
+    fcfg = (cfg.get("fulltext") or {})
+    if fcfg.get("enabled", True):
+        print(f"[main]   원문 확인 중 — 후보 {len(pool)}건의 기사 페이지를 열어 본문을 읽습니다...")
+        try:
+            import fulltext
+            run["fulltext"] = fulltext.enrich(pool, max_chars=int(fcfg.get("max_chars", 2000)))
+        except Exception as e:  # 원문 단계가 통째로 실패해도 발행은 계속(제목만으로)
+            print(f"[main]   원문 확인 건너뜀({type(e).__name__}: {e})")
+            run["fulltext"] = {"error": f"{type(e).__name__}: {str(e)[:120]}"}
+    payload, table = collectors.select_candidates(pool, cfg)
     run["collected"] = {b: sum(1 for a in articles if a.get("bucket") == b) for b in ("kr", "global", "datacenter", "notice")}
     run["candidates"] = {k: len(v) for k, v in payload.items()}
     run["feeds"] = collectors.diag_lines()
@@ -120,6 +130,7 @@ def build_live_data(cfg: dict, now: datetime, run: dict, rehearsal: bool = False
     pkg = ai.daily_package(payload, {"next_spot": state.get("next_spot", 1), "next_know": state.get("next_know", 1)}, issue, caps)
     run["links"] = ai.resolve_ids(pkg, table)
     pkg = ai.normalize(pkg, caps)
+    pkg["_orig_of"] = {a["url"]: a.get("orig_url", "") for a in table.values() if a.get("url")}
 
     data = dict(pkg)
     data.update(issue)
@@ -205,6 +216,7 @@ def write_diag(run: dict, path: Path) -> None:
         f"수집(기출 제외 후): {run.get('collected', {})}",
         f"편집 후보: {run.get('candidates', {})}",
         f"카드: {run.get('cards', {})} · 단신 {run.get('briefs', 0)}",
+        f"원문 확보(성공/시도): {run.get('fulltext', {})}",
         f"기사 링크: {run.get('links', {})}  (by_id=번호로 지목, dropped=목록에 없어 링크 제거)",
         f"환율: {'표시' if run.get('fx') else '생략(수신 실패)'} · 주간 코너: {run.get('weekly') or '없음'} · 계절: {run.get('season') or '없음'} · 안내: {run.get('notice') or '없음'}",
         f"메일: {run.get('mail', '')}",
@@ -287,6 +299,7 @@ def main() -> None:
             import dedup
             urls = [c.get("url") for s in data.get("news_sections", []) for c in s.get("cards", []) if c.get("url")]
             urls += [b.get("url") for b in data.get("briefs", []) if b.get("url")]
+            urls += [data.get("_orig_of", {}).get(u, "") for u in list(urls)]  # 원래 주소(Google 뉴스)도 기출로
             dedup.record(urls, dedup.load_seen())
             print(f"[main] 기출 목록 갱신 → output/seen_urls.json (+{len(urls)}건)")
             save_state_extras(data, today)
