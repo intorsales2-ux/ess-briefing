@@ -167,32 +167,78 @@ def _collect_into(items: list, seen: set, plan: list[dict], cutoff: datetime) ->
             row["kept"] += 1
 
 
+def _quota(cfg: dict) -> dict:
+    q = dict(DEFAULT_QUOTA)
+    q.update((cfg.get("news", {}).get("candidates") or {}))
+    return {k: int(v) for k, v in q.items()}
+
+
+def candidate_pool(articles: list[dict], cfg: dict, factor: float = 1.5) -> list[dict]:
+    """원문을 열어 볼 후보 — 묶음별 정원의 1.5배(최신순). 원문을 못 연 기사를 대신할 여유분."""
+    quota, n, out = _quota(cfg), {}, []
+    for a in articles:  # 이미 최신순
+        b = a.get("bucket", "kr")
+        if b == "notice":
+            if n.get(b, 0) < 10:
+                n[b] = n.get(b, 0) + 1
+                out.append(a)
+        elif n.get(b, 0) < int(quota.get(b, 0) * factor + 0.5):
+            n[b] = n.get(b, 0) + 1
+            out.append(a)
+    return out
+
+
 def select_candidates(articles: list[dict], cfg: dict) -> tuple[dict, dict]:
     """기출 제외를 마친 기사 → 편집 AI에게 넘길 묶음별 후보와 '번호 → 기사' 대응표.
 
     기사 주소(Google 뉴스 주소는 200자가 넘는다)를 AI와 주고받지 않고 짧은 번호(K01·G03·D02)로
     대신한다. 주소 오타가 원천 차단되고 토큰도 크게 줄어든다.
     """
-    quota = dict(DEFAULT_QUOTA)
-    quota.update((cfg.get("news", {}).get("candidates") or {}))
-    picked: dict[str, list] = {b: [] for b in BUCKETS}
+    quota = _quota(cfg)
+    groups: dict[str, list] = {b: [] for b in BUCKETS}
     notices = []
     for a in articles:  # 이미 최신순
         b = a.get("bucket", "kr")
         if b == "notice":
             notices.append(a)
-        elif b in picked and len(picked[b]) < int(quota.get(b, 0)):
-            picked[b].append(a)
+        elif b in groups:
+            groups[b].append(a)
+    picked = {}
+    for b, rows in groups.items():  # 원문을 확보한 기사를 먼저, 모자라면 제목만 있는 기사로 채운다(단신용)
+        q = int(quota.get(b, 0))
+        got = [a for a in rows if a.get("fulltext")][:q]
+        got += [a for a in rows if not a.get("fulltext")][:q - len(got)]
+        picked[b] = sorted(got, key=lambda x: x.get("published", ""), reverse=True)
     payload, table = {}, {}
     for b, rows in list(picked.items()) + [("notice", notices[:10])]:
         payload_key = "notices" if b == "notice" else b
         payload[payload_key] = []
         for i, a in enumerate(rows, 1):
             aid = f"{ID_PREFIX[b]}{i:02d}"
-            table[aid] = a
-            payload[payload_key].append({"id": aid, "title": a["title"], "source": a.get("source", ""),
-                                         "published": a.get("published", ""), "snippet": a.get("snippet", "")})
+            # 링크는 실제 언론사 주소로(확보했으면). 원래 주소는 기출 관리용으로 함께 둔다
+            table[aid] = dict(a, url=a.get("real_url") or a.get("url", ""), orig_url=a.get("url", ""))
+            row = {"id": aid, "title": a["title"], "source": a.get("source", ""), "published": a.get("published", "")}
+            if b != "notice":
+                row["full"] = bool(a.get("fulltext"))
+                if a.get("fulltext"):
+                    row["text"] = a.get("text", "")
+                elif a.get("snippet"):
+                    row["snippet"] = a.get("snippet", "")
+            payload[payload_key].append(row)
+    _fit_budget(payload, int((cfg.get("fulltext") or {}).get("max_total_chars", 0) or 0))
     return payload, table
+
+
+def _fit_budget(payload: dict, total: int) -> None:
+    """본문 총량이 상한을 넘으면 기사마다 같은 비율로 줄인다(하루 비용 상한 지키기)."""
+    rows = [r for v in payload.values() for r in v if r.get("text")]
+    have = sum(len(r["text"]) for r in rows)
+    if not total or have <= total:
+        return
+    ratio = total / have
+    for r in rows:
+        r["text"] = r["text"][:max(400, int(len(r["text"]) * ratio))]
+    print(f"[collect] 본문 총량 {have:,}자 → 상한 {total:,}자에 맞춰 줄임")
 
 
 def diag_lines() -> list[str]:
