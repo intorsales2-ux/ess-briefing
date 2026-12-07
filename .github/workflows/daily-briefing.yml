@@ -67,6 +67,10 @@ jobs:
             fi
             echo "skip=false" >> $GITHUB_OUTPUT
             echo "[guard] 리허설 — 독자에게 발송하지 않는 시험 실행입니다."
+          elif [ "$GH_EVENT" = "schedule" ] && { [ "$(date +%H)" -lt 7 ] || [ "$(date +%H)" -ge 12 ]; }; then
+            # GitHub 예약이 몇 시간씩 밀려 새벽(02시 등)이나 오후에 울린 경우 — 그 시간에는 발행하지 않는다
+            echo "skip=true" >> $GITHUB_OUTPUT
+            echo "[guard] 예약 실행이 늦게 울렸습니다($(date +%H:%M)) — 07~12시 밖이라 건너뜁니다."
           elif [ -f "docs/archive/${TODAY}.html" ]; then
             echo "skip=true" >> $GITHUB_OUTPUT
             echo "[guard] ${TODAY} 지면이 이미 있습니다 — 이번 실행은 건너뜁니다."
