@@ -538,5 +538,68 @@
   ],
   "mail": true,
   "finished": "07:09:09"
+ },
+ {
+  "date": "2026-12-14",
+  "issue_date": "2026-12-14",
+  "mode": "live",
+  "event": "workflow_dispatch",
+  "schedule": "",
+  "started": "07:00:58",
+  "ok": true,
+  "fulltext": {
+   "decoded": "69/88",
+   "fulltext": {
+    "datacenter": "12/24",
+    "global": "17/33",
+    "kr": "36/45"
+   }
+  },
+  "collected": {
+   "kr": 45,
+   "global": 64,
+   "datacenter": 103,
+   "notice": 6
+  },
+  "candidates": {
+   "kr": 32,
+   "global": 22,
+   "datacenter": 16,
+   "notices": 6
+  },
+  "links": {
+   "by_id": 42,
+   "by_url": 0,
+   "dropped": 0
+  },
+  "cards": {
+   "SEC 01": 2,
+   "SEC 02": 2,
+   "SEC 03": 4,
+   "SEC 04": 2
+  },
+  "briefs": 8,
+  "fx": true,
+  "weekly": "AI 활용 교실 #003 — AI에게 일 시키는 법 ③ — 영문 메일 초안과 답장 쓰기",
+  "season": "christmas",
+  "notice": "",
+  "model": "claude-fable-5-2",
+  "model_note": "",
+  "usage": [
+   {
+    "label": "지면 원고 집필",
+    "in": 92965,
+    "out": 45525,
+    "stop": "end_turn"
+   },
+   {
+    "label": "AI 활용 교실 집필",
+    "in": 2153,
+    "out": 2858,
+    "stop": "end_turn"
+   }
+  ],
+  "mail": true,
+  "finished": "07:10:13"
  }
 ]
