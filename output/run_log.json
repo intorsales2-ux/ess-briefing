@@ -658,5 +658,62 @@
   ],
   "mail": true,
   "finished": "07:08:13"
+ },
+ {
+  "date": "2026-12-16",
+  "issue_date": "2026-12-16",
+  "mode": "live",
+  "event": "workflow_dispatch",
+  "schedule": "",
+  "started": "07:00:56",
+  "ok": true,
+  "fulltext": {
+   "decoded": "48/56",
+   "fulltext": {
+    "global": "20/33",
+    "datacenter": "17/24",
+    "kr": "20/24"
+   }
+  },
+  "collected": {
+   "kr": 24,
+   "global": 61,
+   "datacenter": 45,
+   "notice": 7
+  },
+  "candidates": {
+   "kr": 24,
+   "global": 22,
+   "datacenter": 16,
+   "notices": 7
+  },
+  "links": {
+   "by_id": 42,
+   "by_url": 0,
+   "dropped": 0
+  },
+  "cards": {
+   "SEC 01": 2,
+   "SEC 02": 2,
+   "SEC 03": 4,
+   "SEC 04": 2
+  },
+  "briefs": 8,
+  "fx": true,
+  "weekly": "",
+  "season": "christmas",
+  "notice": "",
+  "model": "claude-fable-5-2",
+  "model_note": "",
+  "usage": [
+   {
+    "label": "지면 원고 집필",
+    "in": 66757,
+    "out": 40556,
+    "stop": "end_turn"
+   }
+  ],
+  "mail": true,
+  "finished": "07:08:41"
  }
 ]
