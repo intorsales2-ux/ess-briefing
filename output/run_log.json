@@ -772,5 +772,68 @@
   ],
   "mail": true,
   "finished": "07:08:03"
+ },
+ {
+  "date": "2026-12-18",
+  "issue_date": "2026-12-18",
+  "mode": "live",
+  "event": "workflow_dispatch",
+  "schedule": "",
+  "started": "07:00:54",
+  "ok": true,
+  "fulltext": {
+   "decoded": "59/69",
+   "fulltext": {
+    "global": "16/33",
+    "datacenter": "18/24",
+    "kr": "32/38"
+   }
+  },
+  "collected": {
+   "kr": 38,
+   "global": 71,
+   "datacenter": 50,
+   "notice": 0
+  },
+  "candidates": {
+   "kr": 32,
+   "global": 22,
+   "datacenter": 16,
+   "notices": 0
+  },
+  "links": {
+   "by_id": 41,
+   "by_url": 0,
+   "dropped": 0
+  },
+  "cards": {
+   "SEC 01": 2,
+   "SEC 02": 2,
+   "SEC 03": 4,
+   "SEC 04": 2
+  },
+  "briefs": 8,
+  "fx": true,
+  "weekly": "주간 퀴즈 — 이번 주 지면 5문제(자체 확인용)",
+  "season": "christmas",
+  "notice": "",
+  "model": "claude-fable-5-2",
+  "model_note": "",
+  "usage": [
+   {
+    "label": "지면 원고 집필",
+    "in": 82465,
+    "out": 34753,
+    "stop": "end_turn"
+   },
+   {
+    "label": "주간 퀴즈 출제",
+    "in": 28833,
+    "out": 3902,
+    "stop": "end_turn"
+   }
+  ],
+  "mail": true,
+  "finished": "07:08:33"
  }
 ]

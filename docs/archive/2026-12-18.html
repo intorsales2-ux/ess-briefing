@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인투알 ESS 데일리 브리핑 · 2026.12.18</title>
+<style>
+  :root{
+    --bg:#0D141B;            /* 딥 그라파이트 네이비 (페이지) */
+    --panel:#161F29;         /* 카드 패널 */
+    --panel-2:#1B2632;       /* 상위 패널/헤더 */
+    --line:#26333F;
+    --line-strong:#37485A;
+    --text:#E9EEF3;
+    --text-60:#9DACBA;
+    --text-40:#6E8090;
+    --brand:#559535;         /* 인투알 브랜드 그린 (로고 추출) */
+    --brand-bright:#8CCB63;  /* 다크 배경용 밝은 그린 */
+    --brand-soft:rgba(85,149,53,.14);
+    --volt:#5B96F5;          /* 전력 블루 */
+    --volt-soft:rgba(91,150,245,.13);
+    --hazard:#F2B233;        /* 안전표지 옐로 (마감·경고) */
+    --hazard-soft:rgba(242,178,51,.13);
+    --alert:#E9695F;         /* 리스크 레드 */
+    --alert-soft:rgba(233,105,95,.13);
+    --mono:"SF Mono","Consolas","Menlo","Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Segoe UI",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.62;
+    padding:28px 20px 56px;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1060px;margin:0 auto;}
+
+  /* ── 초안 안내 리본 ─────────────────────────── */
+  .ribbon{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    border:1px dashed var(--line-strong);
+    background:var(--panel);
+    border-radius:8px;
+    padding:9px 14px;
+    margin-bottom:18px;
+    font-size:12.5px;color:var(--text-60);
+  }
+  .ribbon b{color:var(--text);font-weight:700;}
+  .ribbon .chip{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    background:var(--hazard-soft);color:var(--hazard);
+    border:1px solid rgba(242,178,51,.4);border-radius:4px;padding:2px 7px;
+  }
+
+  /* ── 마스트헤드 : 로고 + 명판 ───────────────── */
+  .mast{
+    background:linear-gradient(180deg,#1D2A37 0%,#161F29 100%);
+    border:1px solid var(--line);
+    border-top:3px solid var(--brand);
+    border-radius:14px;
+    padding:24px 30px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .mast::after{ /* 리벳 라인 */
+    content:"";position:absolute;left:30px;right:30px;top:12px;height:1px;
+    background:repeating-linear-gradient(90deg,var(--line-strong) 0 4px,transparent 4px 22px);
+    opacity:.55;
+  }
+  .mast-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+  .brandline{display:flex;align-items:center;gap:20px;}
+  .logo{height:44px;width:auto;display:block;}
+  .brand-divider{width:1px;height:52px;background:var(--line-strong);}
+  .eyebrow{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--brand-bright);
+    display:flex;align-items:center;gap:8px;margin-bottom:6px;
+  }
+  .live{width:7px;height:7px;border-radius:50%;background:var(--brand-bright);box-shadow:0 0 0 3px var(--brand-soft);}
+  @media (prefers-reduced-motion:no-preference){
+    .live{animation:pulse 2.4s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  }
+  .mast h1{font-size:26px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;}
+  .mast .sub{margin-top:4px;font-size:13px;color:var(--text-60);}
+  .issue{
+    text-align:right;min-width:200px;
+    font-family:var(--mono);font-size:11.5px;line-height:1.9;color:var(--text-60);
+  }
+  .issue b{color:var(--text);font-size:13px;}
+  .mast-meta{
+    margin-top:16px;padding-top:13px;
+    border-top:1px solid var(--line);
+    display:flex;gap:22px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--text-60);
+  }
+  .mast-meta span b{color:var(--text);font-weight:700;}
+
+  /* ── 오늘의 3줄 요약 ────────────────────────── */
+  .brief{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    margin-top:18px;padding:20px 24px;
+  }
+  .brief h2{font-size:12px;letter-spacing:.14em;color:var(--text-40);font-family:var(--mono);margin-bottom:14px;}
+  .brief ol{list-style:none;display:grid;gap:12px;}
+  .brief li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15.5px;font-weight:500;}
+  .brief .n{
+    width:30px;height:30px;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:13px;font-weight:700;
+  }
+  .brief li:nth-child(1) .n{background:var(--hazard);color:#3A2A00;}
+  .brief li:nth-child(2) .n{background:var(--volt);color:#0A1B36;}
+  .brief li:nth-child(3) .n{background:var(--brand);color:#0F1D07;}
+  .brief li b{font-weight:800;color:#FFFFFF;}
+
+  /* ── KPI 스트립 ─────────────────────────────── */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px 13px;}
+  .kpi .k-label{font-size:11.5px;color:var(--text-60);margin-bottom:4px;}
+  .kpi .k-value{font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;color:#FFFFFF;}
+  .kpi .k-value small{font-size:13px;font-weight:700;color:var(--text-60);margin-left:2px;}
+  .kpi .k-note{font-size:11.5px;margin-top:5px;font-family:var(--mono);}
+  .up{color:var(--brand-bright);} .down{color:var(--alert);} .flat{color:var(--text-40);}
+
+  /* ── 섹션 명판 ──────────────────────────────── */
+  .plate{
+    margin:34px 0 14px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    border-bottom:2px solid var(--line-strong);padding-bottom:8px;
+  }
+  .plate .sec{
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    background:var(--brand);color:#0F1D07;font-weight:700;border-radius:4px;padding:3px 9px;
+  }
+  .plate h2{font-size:20px;font-weight:800;letter-spacing:-0.01em;color:#FFFFFF;}
+  .plate .plate-note{margin-left:auto;font-size:12px;color:var(--text-40);}
+
+  /* ── 뉴스 카드 ─────────────────────────────── */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;
+    border-top:3px solid var(--card-accent,var(--volt));
+  }
+  .card.bid{--card-accent:var(--hazard);}
+  .card.policy{--card-accent:var(--volt);}
+  .card.kr{--card-accent:var(--brand);}
+  .card.gl{--card-accent:var(--text-40);}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .tag{font-size:11px;font-weight:700;border-radius:4px;padding:2.5px 8px;background:var(--volt-soft);color:var(--volt);}
+  .tag.t-bid{background:var(--hazard-soft);color:var(--hazard);}
+  .tag.t-kr{background:var(--brand-soft);color:var(--brand-bright);}
+  .tag.t-gl{background:rgba(110,128,144,.18);color:var(--text-60);}
+  .tag.t-risk{background:var(--alert-soft);color:var(--alert);}
+
+  a.hl{text-decoration:none;display:block;}
+  a.hl h3{
+    font-size:16.5px;font-weight:800;line-height:1.42;letter-spacing:-0.01em;color:#FFFFFF;
+    transition:color .15s ease;
+  }
+  a.hl .ext{
+    font-family:var(--mono);font-size:12px;color:var(--text-40);margin-left:5px;
+    display:inline-block;transform:translateY(-1px);
+  }
+  a.hl:hover h3{color:var(--brand-bright);text-decoration:underline;text-underline-offset:3px;}
+  a.hl:hover .ext{color:var(--brand-bright);}
+  a.hl:focus-visible h3{outline:2px solid var(--brand-bright);outline-offset:3px;border-radius:2px;}
+
+  .card .summary{font-size:13.8px;color:#C3CEDA;}
+  .card .summary li{margin-left:17px;margin-bottom:4px;}
+  .src{font-family:var(--mono);font-size:10.5px;color:var(--text-40);letter-spacing:.02em;}
+  .src a{color:var(--text-40);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line-strong);}
+  .src a:hover{color:var(--brand-bright);text-decoration-color:var(--brand-bright);}
+
+  /* 인투알 영향도 게이지 (배터리 SOC) */
+  .impact{
+    display:flex;align-items:center;gap:9px;margin-top:auto;
+    padding-top:10px;border-top:1px dashed var(--line);
+  }
+  .impact .lab{font-size:11px;font-weight:700;color:var(--text-60);}
+  .soc{display:flex;gap:3px;align-items:center;}
+  .soc i{width:15px;height:9px;border-radius:2px;background:#0F1820;border:1px solid var(--line-strong);}
+  .soc i.on{background:var(--brand);border-color:var(--brand-bright);}
+  .soc.hi i.on{background:var(--hazard);border-color:#FFD070;}
+  .soc .cap{width:3px;height:5px;border-radius:1px;background:var(--line-strong);}
+  .impact .val{font-family:var(--mono);font-size:11px;color:var(--text-60);}
+
+  /* 인투알 시사점 박스 — 브랜드 그린 */
+  .insight{
+    background:var(--brand-soft);border:1px solid rgba(85,149,53,.35);border-left:3px solid var(--brand);
+    border-radius:8px;padding:10px 12px;font-size:13.2px;line-height:1.58;color:#D6E4CC;
+  }
+  .insight b{color:var(--brand-bright);font-weight:800;}
+
+  /* ── 주가·공시 테이블 ───────────────────────── */
+  .board{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead th{
+    text-align:left;font-size:11.5px;letter-spacing:.05em;color:var(--text-60);
+    background:var(--panel-2);border-bottom:1px solid var(--line);
+    padding:10px 14px;font-family:var(--mono);white-space:nowrap;
+  }
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#C9D4DF;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.num{font-family:var(--mono);font-size:13px;white-space:nowrap;}
+  .tk{font-family:var(--mono);font-size:11px;color:var(--text-40);display:block;}
+  .co-name{font-weight:700;color:var(--text);}
+  th.region-th{background:rgba(85,149,53,.10) !important;color:var(--brand-bright) !important;font-weight:700;text-align:left;padding:8px 14px;font-size:11px;letter-spacing:.08em;}
+
+  /* ── To-Do ─────────────────────────────────── */
+  .todo{display:grid;gap:10px;}
+  .todo-item{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:13px 16px;display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;
+  }
+  .prio{font-family:var(--mono);font-size:11px;font-weight:700;text-align:center;border-radius:6px;padding:5px 0;}
+  .p1{background:var(--alert-soft);color:var(--alert);}
+  .p2{background:var(--hazard-soft);color:var(--hazard);}
+  .p3{background:rgba(110,128,144,.18);color:var(--text-60);}
+  .todo-item .t-body b{font-weight:800;color:var(--text);}
+  .todo-item .t-body p{font-size:12.8px;color:var(--text-60);margin-top:2px;}
+  .owner{font-size:11.5px;font-family:var(--mono);color:var(--text-40);white-space:nowrap;}
+
+  .comment{
+    margin-top:14px;background:linear-gradient(180deg,rgba(85,149,53,.16),rgba(85,149,53,.07));
+    border:1px solid rgba(85,149,53,.4);
+    border-radius:12px;padding:20px 24px;font-size:14.5px;line-height:1.7;color:#DCE8D3;
+  }
+  .comment h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--brand-bright);margin-bottom:10px;}
+  .comment b{color:#FFFFFF;}
+
+  /* ── 푸터 파이프라인 ────────────────────────── */
+  .pipeline{
+    margin-top:34px;border-top:2px solid var(--line-strong);padding-top:16px;
+    display:flex;gap:0;align-items:stretch;flex-wrap:wrap;
+  }
+  .step{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);padding:12px 14px;font-size:12px;}
+  .step:first-child{border-radius:10px 0 0 10px;}
+  .step:last-child{border-radius:0 10px 10px 0;}
+  .step + .step{border-left:none;}
+  .step .s-no{font-family:var(--mono);font-size:10px;color:var(--brand-bright);letter-spacing:.1em;}
+  .step b{display:block;font-size:12.8px;margin:2px 0;color:var(--text);}
+  .step span{color:var(--text-60);}
+  .foot-note{margin-top:14px;font-size:11.8px;color:var(--text-40);line-height:1.7;}
+  .foot-note b{color:var(--text-60);}
+
+  @media (max-width:900px){
+    .cards{grid-template-columns:1fr;}
+    .kpis{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    body{padding:16px 12px 40px;}
+    .cards{grid-template-columns:1fr;}
+    .mast h1{font-size:21px;}
+    .issue{text-align:left;}
+    .brandline{gap:14px;}
+    .logo{height:34px;}
+    .brand-divider{display:none;}
+    .todo-item{grid-template-columns:46px 1fr;}
+    .owner{grid-column:2;}
+    .board{overflow-x:auto;}
+    table{min-width:640px;}
+  }
+
+
+/* ── v12 개편: 가로 활용 · 세로 압축 ── */
+.wrap{max-width:1240px}
+/* 카드가 2장 이상이고 폭이 충분할 때만 2단 — 1장이면 가로 전체 사용 */
+/* 섹션 래퍼는 폭을 나누지 않는다 — 실제 배치는 .cards 그리드가 담당 */
+.duo{display:block}
+.arch-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0b131b;border:1px solid #1f2a36;border-radius:12px;padding:12px 18px;margin:14px 0 4px}
+.arch-bar .txt{font-size:12.5px;color:#9aa4b2}
+.arch-bar .txt b{color:#e6edf3}
+.arch-bar a{background:#18242f;border:1px solid #33414f;color:#e6edf3;text-decoration:none;font-size:12px;font-weight:700;padding:8px 16px;border-radius:18px;white-space:nowrap}
+.arch-bar a:hover{border-color:#4dd0a4;color:#4dd0a4}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+@media(max-width:1000px){.qgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.qgrid{grid-template-columns:1fr}}
+.qcard{background:#0b131b;border:1px solid #1a2530;border-radius:11px;padding:11px 13px}
+.qcard .nm{font-size:12.5px;font-weight:700;color:#e6edf3;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.qcard .tk{font-size:9.5px;color:#6b7684;font-weight:400;letter-spacing:.03em}
+.qcard .px{font-size:15px;font-weight:800;color:#fff;margin:5px 0 3px;font-variant-numeric:tabular-nums}
+.qcard .dd{font-size:11px;display:flex;gap:9px;color:#8e9aa6;font-variant-numeric:tabular-nums}
+.qcard .nx{display:block;margin-top:7px;padding-top:7px;border-top:1px solid #1a2530;font-size:10.5px;color:#8e9aa6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qsec{grid-column:1/-1;font-size:10.5px;color:#6b7684;letter-spacing:.12em;margin:6px 0 1px 2px}
+.todo-item{padding:11px 14px}
+
+/* ══════════ 2026-11 개편 추가 ══════════ */
+.card.dc{--card-accent:#45C4C9;}
+.nw{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;background:var(--hazard);color:#1A1202;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+/* 환율 띠 — 상승 빨강 · 하락 파랑(국내 관례) */
+.fx{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 17px}
+.fx-t{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--text-60)}
+.fx-i{display:inline-flex;align-items:baseline;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.fx-l{color:var(--text-60)}
+.fx-i b{font-size:16px;font-weight:800;color:#fff}
+.fx-up{color:#f87171}.fx-down{color:#60a5fa}.fx-flat{color:var(--text-40)}
+.fx-n{margin-left:auto;font-size:11px;color:var(--text-40)}
+/* 계절 띠 — 마스트헤드 맨 위 */
+.mast.has-season{padding-top:0}
+.mast.has-season::after{display:none}
+.season{position:relative;height:88px;margin:0 -30px 20px;overflow:hidden;background:var(--season-bg);border-bottom:1px solid var(--line)}
+.season-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.season::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--season-bg) 0%,var(--season-bg) 8%,transparent 44%);opacity:.9;pointer-events:none}
+.season-txt{position:absolute;z-index:1;left:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px;color:var(--season-ink);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.season-txt b{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:26px;letter-spacing:.01em;line-height:1.1}
+.season-txt span{font-size:12.5px;opacity:.88}
+/* 안내 상자(개편 안내 등 — 하루만 표시) · 리허설 띠 */
+.notice{margin-top:14px;background:linear-gradient(180deg,rgba(242,178,51,.11),rgba(242,178,51,.04));border:1px solid rgba(242,178,51,.45);border-radius:12px;padding:14px 18px 15px}
+.notice-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:3px}
+.notice-h .nw{margin-left:0}
+.notice-h b{font-size:15.5px;color:#fff}
+.notice-h .when{margin-left:auto;font-size:11px;color:var(--text-40)}
+.notice p{font-size:13.2px;color:#D9DEE4}
+.notice ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:5px 24px;margin-top:9px}
+.notice li{font-size:13px;color:#C3CEDA;padding-left:15px;position:relative;line-height:1.55}
+.notice li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--hazard)}
+.notice li b{color:#fff}
+.rehearsal{background:var(--alert-soft);border:1px dashed var(--alert);color:#F6C3BE;border-radius:10px;padding:10px 16px;font-size:13px;margin-bottom:12px;line-height:1.6}
+.rehearsal b{color:#fff}
+/* 주간 코너 — AI 활용 교실(월) · 주간 퀴즈(금) */
+.wk{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.wk-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.wk-day{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--hazard-soft);color:var(--hazard);border-radius:4px;padding:3px 9px}
+.wk-no{font-size:12px;font-weight:700;color:var(--brand-bright)}
+.wk h3{font-size:18px;font-weight:800;color:#fff;line-height:1.4;margin-bottom:6px}
+.wk-lead{font-size:13.8px;color:#C3CEDA;max-width:900px}
+.wk-lead .self{color:#fff;background:var(--volt-soft);border:1px solid rgba(91,150,245,.4);border-radius:4px;padding:0 6px;white-space:nowrap}
+.wk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-top:14px;align-items:start}
+.wk-four{list-style:none;display:grid;gap:8px;margin-bottom:10px}
+.wk-four li{display:flex;gap:11px;background:#111A23;border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:13.5px;color:#C3CEDA;line-height:1.55}
+.wk-four li b{color:#fff}
+.wk-four .k{flex:0 0 22px;height:22px;border-radius:11px;background:var(--brand);color:#0F1D07;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.wk-four .eg{display:block;color:var(--brand-bright);font-size:12.5px;margin-top:2px}
+.pr{background:#0B1218;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.pr-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 13px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--text-60)}
+.pr-h button{background:var(--brand);color:#0F1D07;border:0;border-radius:14px;padding:4px 14px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.pr-h button:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+.pr pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:var(--sans);font-size:13.2px;line-height:1.7;color:#DCE8D3;padding:12px 14px;margin:0}
+.pr.bad{border-color:var(--line)}
+.pr.bad pre{color:var(--text-60)}
+.wk-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 18px;margin-top:6px}
+.wk-note{font-size:12.8px;color:var(--text-60);border-left:3px solid var(--line-strong);padding:1px 0 1px 12px;line-height:1.6}
+.wk-note b{color:var(--text)}
+.qz-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px}
+.qz-prog{font-family:var(--mono);font-size:12px;color:var(--text-60)}
+.qz-dots{display:inline-flex;gap:6px}
+.qz-dots i{width:24px;height:5px;border-radius:3px;background:var(--line-strong)}
+.qz-dots i.cur{background:var(--volt)}.qz-dots i.ok{background:var(--brand-bright)}.qz-dots i.no{background:var(--alert)}
+.qz-src{font-family:var(--mono);font-size:11px;color:var(--text-40);margin-bottom:5px}
+.qz-q{font-size:16px;font-weight:700;color:#fff;line-height:1.5;margin-bottom:12px;max-width:900px}
+.qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.qz-opts button{text-align:left;background:#111A23;border:1px solid var(--line-strong);color:var(--text);border-radius:9px;padding:11px 14px;font-size:14px;font-family:inherit;cursor:pointer;line-height:1.45}
+.qz-opts button:hover:not(:disabled){border-color:var(--volt)}
+.qz-opts button:focus-visible,.qz-next:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+.qz-opts button:disabled{cursor:default;color:var(--text-60)}
+.qz-opts button.ok{border-color:var(--brand-bright);background:var(--brand-soft);color:#fff}
+.qz-opts button.no{border-color:var(--alert);background:var(--alert-soft);color:#fff}
+.qz-fb{margin-top:12px;background:#111A23;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;padding:11px 14px;font-size:13.5px;color:#C3CEDA;line-height:1.65}
+.qz-fb[hidden]{display:none}
+.qz-fb b{color:#fff}
+.qz-fb a,.qz-miss a{color:var(--brand-bright)}
+.qz-next{margin-top:12px;background:var(--brand);color:#0F1D07;border:0;border-radius:20px;padding:9px 22px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.qz-end .score{font-size:36px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}
+.qz-end .score small{font-size:18px;color:var(--text-60);font-weight:700}
+.qz-msg{font-size:14.5px;color:#C3CEDA;margin-top:2px}
+.qz-miss{font-size:13px;color:var(--text-60);margin-top:8px}
+.qz-self{font-size:12.5px;color:#C9DBFB;background:var(--volt-soft);border:1px solid rgba(91,150,245,.35);border-radius:8px;padding:8px 12px;margin-top:12px;max-width:560px}
+@media(max-width:640px){
+  .season{height:72px;margin-bottom:16px}
+  .season-txt b{font-size:21px}.season-txt span{font-size:11.5px}
+  .season::after{background:linear-gradient(90deg,var(--season-bg) 0%,var(--season-bg) 20%,transparent 78%)}
+  .fx-n{margin-left:0}
+  .notice-h .when{margin-left:0}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast has-season">
+    <div class="season s-christmas" role="img" aria-label="Merry Christmas — 따뜻한 연말 보내세요" style="--season-ink:#F4EFE2;--season-bg:#0E2A24"><svg class="season-art" viewBox="0 0 1200 96" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="ssky-christmas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2A24"/><stop offset="1" stop-color="#0B1820"/></linearGradient></defs><rect width="1200" height="96" fill="url(#ssky-christmas)"/><path d="M0 79 C150 69 300 82 470 76 S800 68 960 78 S1130 72 1200 77 V96 H0 z" fill="#0F2922"/><path d="M332.9 84 L333.5 30 h1 L335.1 84 z" fill="#7FC7A0" opacity=".5"/><line x1="334" y1="30" x2="352.5" y2="36" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="334" y1="30" x2="319.6" y2="43" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="334" y1="30" x2="330" y2="11" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><circle cx="334" cy="30" r="1.7" fill="#7FC7A0" opacity=".8"/><path d="M422.9 84 L423.5 44 h1 L425.1 84 z" fill="#7FC7A0" opacity=".5"/><line x1="424" y1="44" x2="428.9" y2="57.5" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="424" y1="44" x2="409.8" y2="41.5" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="424" y1="44" x2="433.3" y2="33" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><circle cx="424" cy="44" r="1.7" fill="#7FC7A0" opacity=".8"/><path d="M790.9 84 L791.5 24 h1 L793.1 84 z" fill="#7FC7A0" opacity=".5"/><line x1="792" y1="24" x2="808.1" y2="38.5" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="792" y1="24" x2="771.5" y2="30.7" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="792" y1="24" x2="796.5" y2="2.9" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><circle cx="792" cy="24" r="1.7" fill="#7FC7A0" opacity=".8"/><path d="M1092.9 84 L1093.5 38 h1 L1095.1 84 z" fill="#7FC7A0" opacity=".5"/><line x1="1094" y1="38" x2="1092.3" y2="54.5" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="1094" y1="38" x2="1080.6" y2="28.3" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="1094" y1="38" x2="1109.1" y2="31.3" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><circle cx="1094" cy="38" r="1.7" fill="#7FC7A0" opacity=".8"/><path d="M84.9 84 L85.5 48 h1 L87.1 84 z" fill="#7FC7A0" opacity=".5"/><line x1="86" y1="48" x2="93.4" y2="58.6" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="86" y1="48" x2="73.1" y2="49.1" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><line x1="86" y1="48" x2="91.5" y2="36.3" stroke="#7FC7A0" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><circle cx="86" cy="48" r="1.7" fill="#7FC7A0" opacity=".8"/><path d="M0 84 H1200 V96 H0 z" fill="#12332A"/><path d="M0 84 q150 -3 300 0 t300 0 t300 0 t300 0 V87.2 H0 z" fill="#fff" opacity=".9"/><path d="M690 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M694 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><path d="M705 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M709 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><path d="M720 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M724 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><path d="M735 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M739 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><path d="M1010 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M1014 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><path d="M1025 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M1029 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><path d="M1040 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M1044 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><path d="M232 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M236 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><path d="M247 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M251 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><path d="M262 84 l4 -7 h10 l-4 7 z" fill="#7FC7A0" opacity=".34"/><path d="M266 77 h10" stroke="#7FC7A0" stroke-width=".8" opacity=".7"/><rect x="150" y="67" width="50" height="17" rx="1.2" fill="#1D4034"/><rect x="150" y="67" width="50" height="1.6" fill="#7FC7A0" opacity=".55"/><rect x="162.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="174.6" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="187.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="154" y="73" width="5" height="4" rx=".6" fill="#7FC7A0" opacity=".5"/><path d="M149 67.6 q6 -4.4 12 -2.6 q7 -3.4 14 -1 q8 -3 14 -.2 q6 -1.6 12 3.8 z" fill="#fff" opacity=".92"/><rect x="520" y="67" width="50" height="17" rx="1.2" fill="#1D4034"/><rect x="520" y="67" width="50" height="1.6" fill="#7FC7A0" opacity=".55"/><rect x="532.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="544.6" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="557.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="524" y="73" width="5" height="4" rx=".6" fill="#7FC7A0" opacity=".5"/><path d="M519 67.6 q6 -4.4 12 -2.6 q7 -3.4 14 -1 q8 -3 14 -.2 q6 -1.6 12 3.8 z" fill="#fff" opacity=".92"/><rect x="574" y="67" width="50" height="17" rx="1.2" fill="#1D4034"/><rect x="574" y="67" width="50" height="1.6" fill="#7FC7A0" opacity=".55"/><rect x="586.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="598.6" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="611.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="578" y="73" width="5" height="4" rx=".6" fill="#7FC7A0" opacity=".5"/><path d="M573 67.6 q6 -4.4 12 -2.6 q7 -3.4 14 -1 q8 -3 14 -.2 q6 -1.6 12 3.8 z" fill="#fff" opacity=".92"/><rect x="628" y="67" width="50" height="17" rx="1.2" fill="#1D4034"/><rect x="628" y="67" width="50" height="1.6" fill="#7FC7A0" opacity=".55"/><rect x="640.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="652.6" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="665.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="632" y="73" width="5" height="4" rx=".6" fill="#7FC7A0" opacity=".5"/><path d="M627 67.6 q6 -4.4 12 -2.6 q7 -3.4 14 -1 q8 -3 14 -.2 q6 -1.6 12 3.8 z" fill="#fff" opacity=".92"/><rect x="904" y="67" width="50" height="17" rx="1.2" fill="#1D4034"/><rect x="904" y="67" width="50" height="1.6" fill="#7FC7A0" opacity=".55"/><rect x="916.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="928.6" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="941.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="908" y="73" width="5" height="4" rx=".6" fill="#7FC7A0" opacity=".5"/><path d="M903 67.6 q6 -4.4 12 -2.6 q7 -3.4 14 -1 q8 -3 14 -.2 q6 -1.6 12 3.8 z" fill="#fff" opacity=".92"/><rect x="958" y="67" width="50" height="17" rx="1.2" fill="#1D4034"/><rect x="958" y="67" width="50" height="1.6" fill="#7FC7A0" opacity=".55"/><rect x="970.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="982.6" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="995.1" y="70" width=".8" height="12" fill="#000" opacity=".28"/><rect x="962" y="73" width="5" height="4" rx=".6" fill="#7FC7A0" opacity=".5"/><path d="M957 67.6 q6 -4.4 12 -2.6 q7 -3.4 14 -1 q8 -3 14 -.2 q6 -1.6 12 3.8 z" fill="#fff" opacity=".92"/><rect x="52.8" y="81" width="2.4" height="4" fill="#3B2A1C"/><path d="M40.2 82 L54 68.2 L67.8 82 z" fill="#1F5A40"/><path d="M46.4 76 q7.6 -3 15.2 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="58.7" cy="79" r="1.5" fill="#E9695F"/><path d="M43.2 73.6 L54 59.8 L64.8 73.6 z" fill="#1F5A40"/><path d="M48.1 67.6 q5.9 -3 11.9 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="56.1" cy="70.6" r="1.5" fill="#F2B233"/><path d="M46.5 65.8 L54 52 L61.5 65.8 z" fill="#1F5A40"/><path d="M49.9 59.8 q4.1 -3 8.2 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="55.6" cy="62.8" r="1.5" fill="#5B96F5"/><path d="M54 51.4 l1.3 2.7 3 .4 -2.2 2 .6 3 -2.7 -1.5 -2.7 1.5 .6 -3 -2.2 -2 3 -.4 z" fill="#F2B233"/><rect x="290.8" y="81" width="2.4" height="4" fill="#3B2A1C"/><path d="M281 82 L292 71 L303 82 z" fill="#1F5A40"/><path d="M285.9 77.2 q6.1 -3 12.1 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="296.7" cy="79" r="1.5" fill="#E9695F"/><path d="M283.4 75.3 L292 64.2 L300.6 75.3 z" fill="#1F5A40"/><path d="M287.2 70.5 q4.8 -3 9.5 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="291.2" cy="72.3" r="1.5" fill="#F2B233"/><path d="M286 69 L292 58 L298 69 z" fill="#1F5A40"/><path d="M288.7 64.2 q3.3 -3 6.6 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="291.6" cy="66" r="1.5" fill="#5B96F5"/><path d="M292 57.5 l1.3 2.7 3 .4 -2.2 2 .6 3 -2.7 -1.5 -2.7 1.5 .6 -3 -2.2 -2 3 -.4 z" fill="#F2B233"/><rect x="472.8" y="81" width="2.4" height="4" fill="#3B2A1C"/><path d="M458.4 82 L474 66.4 L489.6 82 z" fill="#1F5A40"/><path d="M465.4 75.2 q8.6 -3 17.2 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="471.4" cy="79" r="1.5" fill="#E9695F"/><path d="M461.8 72.5 L474 56.8 L486.2 72.5 z" fill="#1F5A40"/><path d="M467.3 65.7 q6.7 -3 13.5 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="468.6" cy="69.5" r="1.5" fill="#F2B233"/><path d="M465.5 63.6 L474 48 L482.5 63.6 z" fill="#1F5A40"/><path d="M469.3 56.8 q4.7 -3 9.4 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="475.7" cy="60.6" r="1.5" fill="#5B96F5"/><path d="M474 47.3 l1.3 2.7 3 .4 -2.2 2 .6 3 -2.7 -1.5 -2.7 1.5 .6 -3 -2.2 -2 3 -.4 z" fill="#F2B233"/><rect x="758.8" y="81" width="2.4" height="4" fill="#3B2A1C"/><path d="M749.9 82 L760 71.9 L770.1 82 z" fill="#1F5A40"/><path d="M754.4 77.6 q5.6 -3 11.1 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="759.2" cy="79" r="1.5" fill="#E9695F"/><path d="M752.1 75.8 L760 65.7 L767.9 75.8 z" fill="#1F5A40"/><path d="M755.6 71.4 q4.4 -3 8.7 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="759.9" cy="72.8" r="1.5" fill="#F2B233"/><path d="M754.5 70.1 L760 60 L765.5 70.1 z" fill="#1F5A40"/><path d="M757 65.7 q3 -3 6.1 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="757.7" cy="67.1" r="1.5" fill="#5B96F5"/><path d="M760 59.6 l1.3 2.7 3 .4 -2.2 2 .6 3 -2.7 -1.5 -2.7 1.5 .6 -3 -2.2 -2 3 -.4 z" fill="#F2B233"/><rect x="858.8" y="81" width="2.4" height="4" fill="#3B2A1C"/><path d="M846.2 82 L860 68.2 L873.8 82 z" fill="#1F5A40"/><path d="M852.4 76 q7.6 -3 15.2 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="855.8" cy="79" r="1.5" fill="#E9695F"/><path d="M849.2 73.6 L860 59.8 L870.8 73.6 z" fill="#1F5A40"/><path d="M854.1 67.6 q5.9 -3 11.9 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="864.4" cy="70.6" r="1.5" fill="#F2B233"/><path d="M852.5 65.8 L860 52 L867.5 65.8 z" fill="#1F5A40"/><path d="M855.9 59.8 q4.1 -3 8.2 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="863" cy="62.8" r="1.5" fill="#5B96F5"/><path d="M860 51.4 l1.3 2.7 3 .4 -2.2 2 .6 3 -2.7 -1.5 -2.7 1.5 .6 -3 -2.2 -2 3 -.4 z" fill="#F2B233"/><rect x="1148.8" y="81" width="2.4" height="4" fill="#3B2A1C"/><path d="M1134.4 82 L1150 66.4 L1165.6 82 z" fill="#1F5A40"/><path d="M1141.4 75.2 q8.6 -3 17.2 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="1154.8" cy="79" r="1.5" fill="#E9695F"/><path d="M1137.8 72.5 L1150 56.8 L1162.2 72.5 z" fill="#1F5A40"/><path d="M1143.3 65.7 q6.7 -3 13.5 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="1154.3" cy="69.5" r="1.5" fill="#F2B233"/><path d="M1141.5 63.6 L1150 48 L1158.5 63.6 z" fill="#1F5A40"/><path d="M1145.3 56.8 q4.7 -3 9.4 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="1152.4" cy="60.6" r="1.5" fill="#5B96F5"/><path d="M1150 47.3 l1.3 2.7 3 .4 -2.2 2 .6 3 -2.7 -1.5 -2.7 1.5 .6 -3 -2.2 -2 3 -.4 z" fill="#F2B233"/><circle cx="982.6" cy="53.6" r="1" fill="#fff" opacity=".45"/><circle cx="937.6" cy="60.2" r="1" fill="#fff" opacity=".45"/><circle cx="131.2" cy="5.8" r="1" fill="#fff" opacity=".45"/><circle cx="456" cy="75.3" r="1.2" fill="#fff" opacity=".45"/><circle cx="404.3" cy="36" r="0.8" fill="#fff" opacity=".65"/><circle cx="965.2" cy="11" r="1" fill="#fff" opacity=".9"/><circle cx="1027.7" cy="12.8" r="1.6" fill="#fff" opacity=".9"/><circle cx="440.9" cy="29.3" r="0.8" fill="#fff" opacity=".45"/><circle cx="1168.5" cy="44.3" r="0.8" fill="#fff" opacity=".65"/><circle cx="194.7" cy="74.7" r="1.6" fill="#fff" opacity=".9"/><circle cx="913.8" cy="45.4" r="1.6" fill="#fff" opacity=".45"/><circle cx="251.6" cy="52.3" r="1.6" fill="#fff" opacity=".9"/><circle cx="359.9" cy="52.7" r="1.2" fill="#fff" opacity=".65"/><circle cx="1192.6" cy="32.7" r="1" fill="#fff" opacity=".9"/><circle cx="1016.3" cy="58.4" r="1.2" fill="#fff" opacity=".45"/><circle cx="1036.9" cy="57.5" r="1.2" fill="#fff" opacity=".65"/><circle cx="633.4" cy="14.7" r="1" fill="#fff" opacity=".9"/><circle cx="871.4" cy="26.4" r="1" fill="#fff" opacity=".9"/><circle cx="56.2" cy="30.9" r="1.6" fill="#fff" opacity=".45"/><circle cx="533.9" cy="54.3" r="0.8" fill="#fff" opacity=".45"/><circle cx="685.7" cy="14.2" r="1.2" fill="#fff" opacity=".45"/><circle cx="1096.4" cy="35.9" r="1.2" fill="#fff" opacity=".45"/><circle cx="172.6" cy="27.6" r="1.6" fill="#fff" opacity=".9"/><circle cx="848.9" cy="16.3" r="1.6" fill="#fff" opacity=".65"/><circle cx="970.4" cy="53" r="1.6" fill="#fff" opacity=".65"/><circle cx="618" cy="29.6" r="1" fill="#fff" opacity=".65"/><circle cx="965.7" cy="17.8" r="1" fill="#fff" opacity=".65"/><circle cx="125.9" cy="33.5" r="1.2" fill="#fff" opacity=".65"/><circle cx="1003.4" cy="22.6" r="0.8" fill="#fff" opacity=".9"/><circle cx="506.1" cy="26.5" r="1" fill="#fff" opacity=".65"/><circle cx="154.3" cy="42.7" r="0.8" fill="#fff" opacity=".9"/><circle cx="696.5" cy="18.8" r="1.6" fill="#fff" opacity=".45"/><circle cx="407.5" cy="61.4" r="0.8" fill="#fff" opacity=".65"/><circle cx="494.7" cy="48.8" r="1.6" fill="#fff" opacity=".45"/><circle cx="839.3" cy="56.9" r="1" fill="#fff" opacity=".45"/><circle cx="88.9" cy="29.5" r="0.8" fill="#fff" opacity=".45"/><circle cx="1051.6" cy="33.6" r="1" fill="#fff" opacity=".65"/><circle cx="750.9" cy="33.5" r="1.6" fill="#fff" opacity=".65"/><circle cx="885.7" cy="61.6" r="0.8" fill="#fff" opacity=".65"/><circle cx="1052.3" cy="62.5" r="1.2" fill="#fff" opacity=".9"/><circle cx="1103" cy="67.1" r="1" fill="#fff" opacity=".9"/><circle cx="929.2" cy="46" r="1.2" fill="#fff" opacity=".65"/><circle cx="947.9" cy="33.5" r="0.8" fill="#fff" opacity=".65"/><circle cx="859" cy="79" r="1.6" fill="#fff" opacity=".65"/><circle cx="326.3" cy="45.9" r="1.2" fill="#fff" opacity=".65"/><circle cx="887.7" cy="74.6" r="1.2" fill="#fff" opacity=".9"/><circle cx="507.2" cy="66.2" r="1" fill="#fff" opacity=".9"/><circle cx="1183" cy="59" r="1" fill="#fff" opacity=".65"/><circle cx="207.1" cy="64.4" r="1.2" fill="#fff" opacity=".65"/><circle cx="202" cy="51.2" r="1.2" fill="#fff" opacity=".65"/><circle cx="75.8" cy="16.6" r="1.6" fill="#fff" opacity=".65"/><circle cx="221.1" cy="27.9" r="1.2" fill="#fff" opacity=".9"/><circle cx="290.4" cy="55" r="1.6" fill="#fff" opacity=".65"/><circle cx="1171.4" cy="64.8" r="1.6" fill="#fff" opacity=".9"/><circle cx="971.4" cy="78.3" r="1" fill="#fff" opacity=".9"/><circle cx="619.2" cy="51.5" r="1.6" fill="#fff" opacity=".45"/><circle cx="815.8" cy="8.7" r="1" fill="#fff" opacity=".45"/><circle cx="460" cy="58.5" r="1.6" fill="#fff" opacity=".9"/><circle cx="289.7" cy="11.4" r="1.2" fill="#fff" opacity=".45"/><circle cx="1020.5" cy="38.7" r="0.8" fill="#fff" opacity=".45"/><circle cx="975.6" cy="5.1" r="1.2" fill="#fff" opacity=".45"/><circle cx="651.2" cy="14.6" r="1" fill="#fff" opacity=".65"/><circle cx="77.4" cy="28.5" r="1.2" fill="#fff" opacity=".45"/><circle cx="835.6" cy="23.1" r="1.2" fill="#fff" opacity=".65"/><circle cx="318.9" cy="59" r="1.6" fill="#fff" opacity=".65"/><circle cx="907.2" cy="34.5" r="1.6" fill="#fff" opacity=".9"/><circle cx="350.6" cy="48.5" r="1" fill="#fff" opacity=".65"/><circle cx="726.5" cy="30.4" r="1.6" fill="#fff" opacity=".65"/><circle cx="563.5" cy="24.1" r="1.2" fill="#fff" opacity=".45"/><circle cx="781" cy="24.4" r="0.8" fill="#fff" opacity=".45"/><circle cx="657.6" cy="75.5" r="1.6" fill="#fff" opacity=".45"/><circle cx="591.9" cy="49.5" r="0.8" fill="#fff" opacity=".45"/><circle cx="233.3" cy="71.7" r="1.6" fill="#fff" opacity=".45"/><circle cx="89.4" cy="29.4" r="1.6" fill="#fff" opacity=".45"/><circle cx="112.6" cy="39.8" r="0.8" fill="#fff" opacity=".65"/><circle cx="341.7" cy="43.3" r="1.2" fill="#fff" opacity=".9"/><circle cx="264.7" cy="12.3" r="1.6" fill="#fff" opacity=".65"/><circle cx="400" cy="43.8" r="1.6" fill="#fff" opacity=".9"/><circle cx="654.1" cy="31.4" r="1.2" fill="#fff" opacity=".45"/><circle cx="941" cy="7.1" r="1" fill="#fff" opacity=".65"/><path d="M0 0 q75 20 150 0" stroke="#0A0F12" stroke-width="1" fill="none" opacity=".75"/><circle cx="25" cy="8.2" r="5" fill="#E9695F" opacity=".16"/><circle cx="25" cy="8.2" r="2.3" fill="#E9695F"/><circle cx="50" cy="11.5" r="5" fill="#F2B233" opacity=".16"/><circle cx="50" cy="11.5" r="2.3" fill="#F2B233"/><circle cx="75" cy="12.6" r="5" fill="#5B96F5" opacity=".16"/><circle cx="75" cy="12.6" r="2.3" fill="#5B96F5"/><circle cx="100" cy="11.5" r="5" fill="#8CCB63" opacity=".16"/><circle cx="100" cy="11.5" r="2.3" fill="#8CCB63"/><circle cx="125" cy="8.2" r="5" fill="#E9695F" opacity=".16"/><circle cx="125" cy="8.2" r="2.3" fill="#E9695F"/><path d="M150 0 q75 20 150 0" stroke="#0A0F12" stroke-width="1" fill="none" opacity=".75"/><circle cx="175" cy="8.2" r="5" fill="#F2B233" opacity=".16"/><circle cx="175" cy="8.2" r="2.3" fill="#F2B233"/><circle cx="200" cy="11.5" r="5" fill="#5B96F5" opacity=".16"/><circle cx="200" cy="11.5" r="2.3" fill="#5B96F5"/><circle cx="225" cy="12.6" r="5" fill="#8CCB63" opacity=".16"/><circle cx="225" cy="12.6" r="2.3" fill="#8CCB63"/><circle cx="250" cy="11.5" r="5" fill="#E9695F" opacity=".16"/><circle cx="250" cy="11.5" r="2.3" fill="#E9695F"/><circle cx="275" cy="8.2" r="5" fill="#F2B233" opacity=".16"/><circle cx="275" cy="8.2" r="2.3" fill="#F2B233"/><path d="M300 0 q75 20 150 0" stroke="#0A0F12" stroke-width="1" fill="none" opacity=".75"/><circle cx="325" cy="8.2" r="5" fill="#5B96F5" opacity=".16"/><circle cx="325" cy="8.2" r="2.3" fill="#5B96F5"/><circle cx="350" cy="11.5" r="5" fill="#8CCB63" opacity=".16"/><circle cx="350" cy="11.5" r="2.3" fill="#8CCB63"/><circle cx="375" cy="12.6" r="5" fill="#E9695F" opacity=".16"/><circle cx="375" cy="12.6" r="2.3" fill="#E9695F"/><circle cx="400" cy="11.5" r="5" fill="#F2B233" opacity=".16"/><circle cx="400" cy="11.5" r="2.3" fill="#F2B233"/><circle cx="425" cy="8.2" r="5" fill="#5B96F5" opacity=".16"/><circle cx="425" cy="8.2" r="2.3" fill="#5B96F5"/><path d="M450 0 q75 20 150 0" stroke="#0A0F12" stroke-width="1" fill="none" opacity=".75"/><circle cx="475" cy="8.2" r="5" fill="#8CCB63" opacity=".16"/><circle cx="475" cy="8.2" r="2.3" fill="#8CCB63"/><circle cx="500" cy="11.5" r="5" fill="#E9695F" opacity=".16"/><circle cx="500" cy="11.5" r="2.3" fill="#E9695F"/><circle cx="525" cy="12.6" r="5" fill="#F2B233" opacity=".16"/><circle cx="525" cy="12.6" r="2.3" fill="#F2B233"/><circle cx="550" cy="11.5" r="5" fill="#5B96F5" opacity=".16"/><circle cx="550" cy="11.5" r="2.3" fill="#5B96F5"/><circle cx="575" cy="8.2" r="5" fill="#8CCB63" opacity=".16"/><circle cx="575" cy="8.2" r="2.3" fill="#8CCB63"/><path d="M600 0 q75 20 150 0" stroke="#0A0F12" stroke-width="1" fill="none" opacity=".75"/><circle cx="625" cy="8.2" r="5" fill="#E9695F" opacity=".16"/><circle cx="625" cy="8.2" r="2.3" fill="#E9695F"/><circle cx="650" cy="11.5" r="5" fill="#F2B233" opacity=".16"/><circle cx="650" cy="11.5" r="2.3" fill="#F2B233"/><circle cx="675" cy="12.6" r="5" fill="#5B96F5" opacity=".16"/><circle cx="675" cy="12.6" r="2.3" fill="#5B96F5"/><circle cx="700" cy="11.5" r="5" fill="#8CCB63" opacity=".16"/><circle cx="700" cy="11.5" r="2.3" fill="#8CCB63"/><circle cx="725" cy="8.2" r="5" fill="#E9695F" opacity=".16"/><circle cx="725" cy="8.2" r="2.3" fill="#E9695F"/><path d="M750 0 q75 20 150 0" stroke="#0A0F12" stroke-width="1" fill="none" opacity=".75"/><circle cx="775" cy="8.2" r="5" fill="#F2B233" opacity=".16"/><circle cx="775" cy="8.2" r="2.3" fill="#F2B233"/><circle cx="800" cy="11.5" r="5" fill="#5B96F5" opacity=".16"/><circle cx="800" cy="11.5" r="2.3" fill="#5B96F5"/><circle cx="825" cy="12.6" r="5" fill="#8CCB63" opacity=".16"/><circle cx="825" cy="12.6" r="2.3" fill="#8CCB63"/><circle cx="850" cy="11.5" r="5" fill="#E9695F" opacity=".16"/><circle cx="850" cy="11.5" r="2.3" fill="#E9695F"/><circle cx="875" cy="8.2" r="5" fill="#F2B233" opacity=".16"/><circle cx="875" cy="8.2" r="2.3" fill="#F2B233"/><path d="M900 0 q75 20 150 0" stroke="#0A0F12" stroke-width="1" fill="none" opacity=".75"/><circle cx="925" cy="8.2" r="5" fill="#5B96F5" opacity=".16"/><circle cx="925" cy="8.2" r="2.3" fill="#5B96F5"/><circle cx="950" cy="11.5" r="5" fill="#8CCB63" opacity=".16"/><circle cx="950" cy="11.5" r="2.3" fill="#8CCB63"/><circle cx="975" cy="12.6" r="5" fill="#E9695F" opacity=".16"/><circle cx="975" cy="12.6" r="2.3" fill="#E9695F"/><circle cx="1000" cy="11.5" r="5" fill="#F2B233" opacity=".16"/><circle cx="1000" cy="11.5" r="2.3" fill="#F2B233"/><circle cx="1025" cy="8.2" r="5" fill="#5B96F5" opacity=".16"/><circle cx="1025" cy="8.2" r="2.3" fill="#5B96F5"/><path d="M1050 0 q75 20 150 0" stroke="#0A0F12" stroke-width="1" fill="none" opacity=".75"/><circle cx="1075" cy="8.2" r="5" fill="#8CCB63" opacity=".16"/><circle cx="1075" cy="8.2" r="2.3" fill="#8CCB63"/><circle cx="1100" cy="11.5" r="5" fill="#E9695F" opacity=".16"/><circle cx="1100" cy="11.5" r="2.3" fill="#E9695F"/><circle cx="1125" cy="12.6" r="5" fill="#F2B233" opacity=".16"/><circle cx="1125" cy="12.6" r="2.3" fill="#F2B233"/><circle cx="1150" cy="11.5" r="5" fill="#5B96F5" opacity=".16"/><circle cx="1150" cy="11.5" r="2.3" fill="#5B96F5"/><circle cx="1175" cy="8.2" r="5" fill="#8CCB63" opacity=".16"/><circle cx="1175" cy="8.2" r="2.3" fill="#8CCB63"/></svg><div class="season-txt"><b>Merry Christmas</b><span>따뜻한 연말 보내세요</span></div></div>
+    <div class="mast-top">
+      <div class="brandline">
+        <img class="logo" src="data:image/png;base64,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" alt="인투알 로고">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="eyebrow"><span class="live"></span>ESS MARKET INTELLIGENCE · DAILY</div>
+          <h1>ESS 시황 데일리 브리핑</h1>
+          <div class="sub">2차전지 외함(컨테이너·랙) 사업 관점의 시장·입찰·업계 동향 리포트</div>
+        </div>
+      </div>
+      <div class="issue">
+        <b>제2026-352호</b><br>
+        발행 2026.12.18(금) 07:00 KST<br>
+        수신 대표이사 · 영업/전략 임원<br>
+        발신 영업팀
+      </div>
+    </div>
+    <div class="mast-meta">
+      <span>수집 범위 <b>직전 발행 이후 ~ 12.18 07:00</b></span>
+      <span>수집 70건 → 중복 묶음·시점 불일치 제외 후 카드 10(정책 2 · 국내 2 · 글로벌 4 · 데이터센터 2) · 단신 8 (RE100 펀드 7건·오만 알카밀2 4건은 각 1건으로 묶음. 본문 시점이 발행일과 맞지 않는 국내 2건과 전력·인프라 접점이 없는 데이터센터 기사는 제외)</span>
+      <span>전력거래소 신규 공지 0건. 4차 BESS 중앙계약시장은 내년 상반기 개설 예정이며, 물량·개설 횟수는 12차 전기본을 보고 확정한다.</span>
+      <span>다음 발행 <b>12.21(월) 07:00</b></span>
+    </div>
+  </header>
+
+
+  <section class="brief">
+    <h2>TODAY IN 3 LINES · 오늘의 3줄 요약</h2>
+    <ol>
+      <li><span class="n">1</span><div><b>4차 BESS 중앙계약시장, 내년 상반기 개설·물량 확대 예고</b> 전력거래소가 12/17 세미나에서 4차 시장부터 물량이 상당량 늘어난다고 밝혔다. 3차는 공고 1,180MW에 5,485MW가 몰려 4.65:1, 14개 사업 1,194MW가 선정됐다. 외함·컨테이너 발주 풀이 커지고, 계통 연계와 화재·설비안전성 검증이 당락 변수로 부상한다.</div></li>
+      <li><span class="n">2</span><div><b>한전KDN 배전망 ESS 16MW·80MWh 수주, SK온은 중앙계약 누적 823MW</b> 한전KDN 컨소시엄이 평창·함양·영덕 4개 배전선로 ESS 사업자로 선정됐다(EPC 한양전공). SK온은 3차 물량이 443MW에서 539MW로 최종 조정됐다. 두 건 모두 국내 외함·랙 견적 접촉 대상이 구체화된 소식이다.</div></li>
+      <li><span class="n">3</span><div><b>미국 뉴저지 810MW 낙찰, 데이터센터 전력용량 2027년 말 92GW 전망</b> 뉴저지주가 5개 계통형 배터리 810MW에 15년 고정 인센티브를 부여했다. Goldman Sachs Research는 미국 데이터센터 전력용량이 2027년 말 92GW, 2028년 한 해 52GW 추가될 것으로 봤다. 북미 향 컨테이너·전원 모듈 인클로저 수요의 배경 수치다.</div></li>
+    </ol>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="k-label">3차 BESS 중앙계약 경쟁률</div>
+      <div class="k-value">4.65:1<small>입찰 5,485MW / 공고 1,180MW</small></div>
+      <div class="k-note flat">— 1차 6.4:1 · 2차 5.8:1에서 하락</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">4차 중앙계약시장 개설</div>
+      <div class="k-value">내년 상반기<small>12차 전기본 기준</small></div>
+      <div class="k-note up">▲ 물량 확대 예고(전력거래소)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">SK온 중앙계약 누적 공급</div>
+      <div class="k-value">823MW<small>2차 284MW + 3차 539MW</small></div>
+      <div class="k-note up">▲ 3차 443→539MW 최종 조정</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">미국 DC 전력용량(2027년 말 전망)</div>
+      <div class="k-value">92GW<small>Goldman Sachs Research</small></div>
+      <div class="k-note up">▲ 1년 전 대비 +28GW(44%)</div>
+    </div>
+  </section>
+
+  <section class="fx" aria-label="환율">
+    <span class="fx-t">환율</span>
+    <span class="fx-i"><span class="fx-l">달러/원</span><b>1,340.23</b><span class="fx-down">▼ 0.66 (-0.05%)</span></span>
+    <span class="fx-i"><span class="fx-l">위안/원</span><b>200.11</b><span class="fx-down">▼ 0.01 (-0.01%)</span></span>
+    <span class="fx-n">12.18 07:07 조회 시세 · 전일 종가 대비 · Yahoo Finance · 흐름 참고용(견적·정산 환율 아님)</span>
+  </section>
+
+
+  <div class="duo">
+  <div class="plate">
+    <span class="sec">SEC 01</span>
+    <h2>정책 · 입찰 레이더</h2>
+    <span class="plate-note">4차 중앙계약시장 확대 예고와 6,000억 RE100 정책펀드로 내년 발주 환경의 윤곽이 나왔다.</span>
+  </div>
+  <section class="cards">
+    <article class="card policy">
+      <div class="tags"><span class="tag t-bid">입찰</span><span class="tag t-kr">중앙계약시장</span></div>
+      <a class="hl" href="https://www.electimes.com/news/articleView.html?idxno=376230" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>4차 BESS 중앙계약시장 내년 상반기 개설…전력거래소 '물량 상당량 늘어날 것'<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>전력거래소 조성빈 시장혁신처장이 12/17 세미나에서 4차 시장부터 물량이 상당량 늘어난다고 밝혔다. 개설은 <b>내년 상반기</b>, 물량·횟수는 <b>12차 전기본</b>을 보고 정한다.</li>
+        <li>3차 결과는 공고 <b>1,180MW</b>(육지 1,100·제주 80)에 <b>5,485MW</b> 입찰, 경쟁률 <b>4.65:1</b>, 14개 사업 <b>1,194MW</b> 선정이다.</li>
+        <li>3차 최종 확정 과정에서 접속 변전소 문제로 낙찰 결과가 일부 바뀌었다. 사설변전소는 한전 변전소에 연계돼 있거나 연계점을 확보한 상태여야 인정된다.</li>
+        <li>평가는 가격 50점·비가격 50점을 유지한다. 전력시장운영규칙이 가격 비중 <b>50% 이상</b>을 정하고 있어 변경하려면 규칙 개정이 먼저다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.electimes.com/news/articleView.html?idxno=376230" target="_blank" rel="noopener noreferrer">전기신문 '26.12.17</a> · <a href="http://www.e-platform.net/news/articleView.html?idxno=108015" target="_blank" rel="noopener noreferrer">에너지플랫폼뉴스 '26.12.17</a></div>
+      <div class="insight"><b>인투알 시사점</b> — 4차 물량 확대는 외함·컨테이너 발주 풀이 커진다는 뜻이다. 3차 입찰 5,485MW 가운데 선정은 1,194MW여서 약 4,291MW가 4차 재도전 후보군으로 남는다. 비가격 항목에 '화재 및 설비안전성'과 '산업·경제 기여도'가 있으므로, 사업자 제안서에 들어갈 외함 안전 사양과 국내 제조 근거를 입찰 전에 제공해야 한다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><span class="cap"></span></span>
+        <span class="val">4/4 국내 발주 풀 직접 확대</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>3차까지의 시장은 11차 전기본을 기준으로 열렸고, 4차부터는 수립 중인 12차 전기본이 물량 기준이 된다. 정부는 2030년 재생에너지 100GW를 목표로 걸었고, KDI에 따르면 올해 상반기 누적 설비는 39.1GW다. 목표를 채우려면 2030년 말까지 반기마다 6.8GW 이상을 지어야 하며, 이는 최근 5년 반 설치 속도의 4배다.</p><p>11차 전기본은 2038년 재생에너지 121.9GW에 대해 양수와 BESS를 합친 장주기 ESS 23GW가 필요하다고 봤다. 설비의 약 20% 수준으로, 같은 비율이면 150GW에 약 30GW, 200GW에 약 40GW가 된다. 전력거래소는 12시간 이상 장주기 저장장치 도입도 검토한다. 3차 선정 지역은 전남·제주 중심에서 전북·충남으로 넓어졌다. 다만 기사에 실린 지역별 건수의 합(11곳)은 14개 사업과 맞지 않아 원자료 확인이 필요하다.</p><p>인투알은 3차 낙찰 14개 사업의 사업자·EPC와 미낙찰 입찰자를 함께 리스트업해 4차 대비 접촉을 시작한다. 계통 연계 검증이 깐깐해지면 준공 일정이 변전소 접속에 묶이므로, 외함 납기 계획을 접속 일정과 연동해 제시하는 것이 유리하다. 비가격 비중 조정은 규칙 개정 사안이어서 당분간 가격 50점 구조를 전제로 원가 대응안을 준비한다.</p></div>
+    </article>
+    <article class="card policy">
+      <div class="tags"><span class="tag t-kr">정책금융</span><span class="tag ">RE100</span></div>
+      <a class="hl" href="https://www.energydaily.co.kr/news/articleView.html?idxno=206292" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>에너지공단, 6,000억 'RE100 생산적 금융 펀드' 조성…1차의 2.4배<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>총 <b>6,000억원</b> 규모다. 2023년 조성한 1차 '기업 재생에너지 펀드'(<b>2,500억원</b>)의 후속으로 2.4배로 커졌다.</li>
+        <li>운용사는 공모로 선정된 산은인프라자산운용, 투자 기간은 <b>3년</b>이다. IBK기업은행이 1차에 이어 공동투자자로 참여한다.</li>
+        <li>투자 대상은 대규모 태양광·풍력 프로젝트, 전력구매계약(PPA), 공공기관 K-RE100 연계 사업이다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.energydaily.co.kr/news/articleView.html?idxno=206292" target="_blank" rel="noopener noreferrer">에너지데일리 '26.12.17</a> · <a href="https://www.skenews.kr/news/articleView.html?idxno=53680" target="_blank" rel="noopener noreferrer">산경e뉴스 '26.12.18</a> · <a href="https://www.ebiznews.co.kr/news/articleView.html?idxno=7565" target="_blank" rel="noopener noreferrer">ebiznews '26.12.17</a> · <a href="https://www.biztribune.co.kr/news/articleView.html?idxno=364641" target="_blank" rel="noopener noreferrer">비즈트리뷴 '26.12.17</a></div>
+      <div class="insight"><b>인투알 시사점</b> — 기사에 제시된 투자 대상에 ESS는 따로 적시되지 않아 외함 수요와의 연결은 간접적이다. 다만 대규모 태양광·풍력에 자금이 풀리면 계통 접속과 출력제어 대응용 저장장치 수요가 뒤따른다. 펀드가 투자하는 프로젝트의 발전사업자·EPC를 중기 파이프라인으로 추적하고, '국내 공급망 경쟁력 강화'라는 펀드 목표에 맞춰 국내 제조 외함을 강조한다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">2/4 간접·중기 파이프라인</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>1차 펀드가 민간자금 매칭으로 재생에너지 조달 환경을 만드는 데 초점을 뒀다면, 이번 펀드는 기업의 RE100 이행 지원, 국내 공급망 경쟁력 강화, 보급 확대를 함께 겨냥한다. 재생에너지 발전사업은 초기 투자비가 크고 회수 기간이 길어 자금 조달이 사업 추진의 변수다.</p><p>정부는 5월 제1차 재생에너지 기본계획에서 국내 태양광 모듈 생산능력을 지난해 연 6GW에서 2030년 10GW 이상으로, 국산 모듈 사용 비율을 55%에서 2031~2035년 80% 이상으로 높이겠다고 했다. 12/16에는 인버터 제조사 7곳과 한전기술지주가 'K-인버터 합작법인' 주주 간 계약을 맺었다. 에너지공단은 12/17 농촌진흥청과 영농형 태양광 MOU도 체결했다.</p><p>인투알은 펀드 운용사의 투자 집행 건을 모니터링해 PPA 연계 대형 프로젝트의 저장장치 병설 여부를 확인한다. 국산화 흐름이 모듈·인버터에서 주변 기자재로 넓어질 경우에 대비해 국내 제조 이력과 납품 실적 자료를 정리해 둔다.</p></div>
+    </article>
+  </section>
+  </div>
+  <div class="duo">
+  <div class="plate">
+    <span class="sec">SEC 02</span>
+    <h2>국내 산업 동향</h2>
+    <span class="plate-note">배전망 분산형 ESS와 중앙계약 물량이 각각 실제 사업자·공급사 단위로 구체화됐다.</span>
+  </div>
+  <section class="cards">
+    <article class="card kr">
+      <div class="tags"><span class="tag t-kr">수주</span><span class="tag ">배전망 ESS</span></div>
+      <a class="hl" href="https://www.mediapen.com/news/view/1145605" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>한전KDN, AI 활용 ESS 2차 공모서 4개 배전선로 수주…16MW·80MWh<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>기후에너지환경부·에너지공단의 '2026년 AI 활용 ESS 구축지원 사업' 2차 공모에서 4개 배전선로 사업자로 선정됐다. 평창 2곳·함양 1곳·영덕 1곳에 총 <b>16MW·80MWh</b>를 구축한다.</li>
+        <li>7월 1차에서 확보한 호남 2개 선로에 이어 강원·영남으로 권역을 넓혔다. ESS를 VPP 플랫폼에 연결해 재생에너지 입찰시장과 연계하고 <b>20년간</b> 운영한다.</li>
+        <li>컨소시엄은 한전KDN(VPP 플랫폼 구축·운영), NHN(AI 적용), 한양전공(EPC)이다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.mediapen.com/news/view/1145605" target="_blank" rel="noopener noreferrer">미디어펜 '26.12.17</a></div>
+      <div class="insight"><b>인투알 시사점</b> — 16MW·80MWh는 5시간 규모이고, 4개 선로로 단순 평균하면 선로당 4MW·20MWh의 분산형 설비다. 대형 단지와 달리 소규모 부지에 들어가는 컨테이너·외함 수요이며, 조달 창구는 EPC인 한양전공이다. 20년 운영과 AI 기반 화재 안전 관리가 전제이므로 내구 사양과 센서·모니터링 인터페이스를 묶어 제안한다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">3/4 국내 견적 접촉 대상</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>이 사업은 재생에너지 증가로 접속 대기와 출력제어가 생기는 배전선로의 수용 능력을 높이려는 것이다. 포화된 선로에 신규 선로를 추가하는 대신 ESS를 설치하고, AI로 발전량과 수요를 예측해 충·방전 시점을 조절한다.</p><p>한전KDN은 여러 지역에 분산된 ESS를 통합 관리하고 사업장별 관리체계를 표준화할 계획이다. 설비 유지관리와 화재 안전 관리에도 AI를 쓴다. 지역별 일사량과 계통 여건을 반영한 예측 모델을 적용해 다른 계통 포화 지역에도 쓸 표준 모델로 키운다는 구상이다.</p><p>인투알은 한양전공과 한전KDN에 4개 선로의 외함·컨테이너 사양과 발주 일정을 문의하고, 1차 호남 2개 선로의 진행 상황도 함께 확인한다. 표준 모델로 확산되면 반복 발주가 가능한 구조이므로, 선로 단위 소용량 패키지의 표준 견적안을 만들어 두는 것이 유효하다.</p></div>
+    </article>
+    <article class="card kr">
+      <div class="tags"><span class="tag t-kr">업데이트</span><span class="tag ">화재안전</span></div>
+      <a class="hl" href="https://www.polinews.co.kr/news/articleView.html?idxno=751017" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>SK온, 3차 중앙계약 물량 539MW로 확대…누적 823MW·대형 화재시험 통과<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>3차 중앙계약시장 물량이 우선협상 기준 <b>443MW</b>에서 최종 조정으로 <b>539MW</b>가 됐다. 2차 284MW를 더한 누적은 <b>823MW</b>다.</li>
+        <li>CSA의 대형 화재시험(LSFT)에서 UL 9540A 평가 기준을 충족하고 시험성적서를 확보했다. 열은 인접 컨테이너로 전달됐지만 내부 셀 열폭주는 발생하지 않았다.</li>
+        <li>서산공장 7GWh 가운데 <b>3GWh</b>를 ESS용 LFP 전용 라인으로 전환 중이다.</li>
+        <li>미국에서는 플랫아이언 1GWh, 네오볼타파워 <b>9GWh</b>(2027~2031년, 조지아 생산 셀) 공급 계약을 확보했다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.polinews.co.kr/news/articleView.html?idxno=751017" target="_blank" rel="noopener noreferrer">폴리뉴스 '26.12.17</a> · <a href="http://www.e-platform.net/news/articleView.html?idxno=108015" target="_blank" rel="noopener noreferrer">에너지플랫폼뉴스 '26.12.17</a></div>
+      <div class="insight"><b>인투알 시사점</b> — SK온 물량 823MW는 국내에서 컨테이너·랙이 실제로 필요한 수요처다. LSFT의 판정 대상은 셀이 아니라 컨테이너 사이의 화재 전파이고, SK온은 열을 장시간에 걸쳐 분산 방출하는 설계를 적용했다고 설명했다. 인투알은 SK온 LFP 셀 기반 프로젝트의 외함 사양 협의에 열 방출·차열 설계 역량을 앞세운다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">3/4 국내 공급망 진입 기회</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>SK온은 전기차 배터리 수요 변동에 대응해 ESS로 사업을 넓히고 있다. 신규 공장을 짓는 대신 기존 서산공장 라인을 LFP 전용으로 바꿔 투자 부담을 조절하는 방식이다.</p><p>3차 물량 539MW는 전력거래소가 밝힌 3차 선정 물량 1,194MW의 약 45%에 해당한다(단순 계산). 전력거래소 세미나에서는 3차 최종 확정 과정에서 접속 변전소 문제로 낙찰 결과가 일부 바뀌었다는 설명이 나왔다. 기사는 수주 물량이 매출로 이어지려면 전환 설비 안정화와 원가 경쟁력이 뒤따라야 한다고 짚었다.</p><p>인투알은 SK온 셀이 들어가는 2·3차 낙찰 사업의 사업자·EPC를 확인해 외함 공급 가능성을 타진한다. 시험 기준 충족이 모든 운영 환경의 안전을 뜻하지는 않으므로, 설치 후 유지관리까지 포함한 안전 사양을 제안서에 담는다.</p></div>
+    </article>
+  </section>
+  </div>
+  <div class="duo">
+  <div class="plate">
+    <span class="sec">SEC 03</span>
+    <h2>글로벌 ESS</h2>
+    <span class="plate-note">북미 주정부 조달, 폴란드 대형 가압, 싱가포르 가스발전 병설, 독일 수익 지표로 지역과 주제를 나눴다.</span>
+  </div>
+  <section class="cards">
+    <article class="card gl">
+      <div class="tags"><span class="tag t-gl">북미</span><span class="tag t-bid">조달</span></div>
+      <a class="hl" href="https://www.ess-news.com/2026/12/17/new-jersey-awards-810-mw-of-grid-scale-batteries-to-five-projects/" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>미국 뉴저지, 계통형 배터리 5개 프로젝트 810MW 낙찰…15년 고정 인센티브<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>NJBPU가 12/16 만장일치로 Tranche 2 5개 프로젝트 <b>810MW</b>에 15년 고정 인센티브를 부여했다. 모두 PJM 송전망에 연계된다.</li>
+        <li>Zenobe Vineland 325MW, Lighthouse Kearny 225MW, Woodbine Reserve Energy 100MW, Baywell Energy 80MW 2건이다.</li>
+        <li>당초 모집은 645MW였다. 3월 Tranche 1(355MW)과 합치면 Phase 1 목표 1,000MW를 <b>165MW</b> 넘겼다.</li>
+        <li>상업운전(COD)이 늦어지면 첫해 인센티브가 깎인다. MWh 용량과 낙찰 단가는 아직 공개되지 않았다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.ess-news.com/2026/12/17/new-jersey-awards-810-mw-of-grid-scale-batteries-to-five-projects/" target="_blank" rel="noopener noreferrer">ess-news.com '26.12.17</a></div>
+      <div class="insight"><b>인투알 시사점</b> — COD 지연에 페널티가 붙는 구조여서 컨테이너·외함 납기 신뢰도가 공급사 선정의 변수가 된다. 북미 향 물량은 셀·시스템 통합사를 통한 간접 공급이 현실적이다. 인투알은 낙찰 개발사의 시스템 공급사 선정 동향을 추적한다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">2/4 북미 간접 수요</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>PJM 지역은 데이터센터 부하 증가가 신규 발전을 앞지르면서 용량가격이 사상 최고 수준으로 올랐고 전기요금도 상승했다. 뉴저지 규제당국은 이번 5개 프로젝트가 $470 million~$570 million의 요금 절감 효과를 낼 것으로 본다.</p><p>PJM의 재개된 접속 대기열에는 67GW가 넘는 저장장치가 있지만, 주정부 조달이 BESS를 더 빨리 움직이는 수단으로 쓰이고 있다. 이웃 메릴랜드는 10월 1차 조달에서 신청자 철회로 800MW 목표에 360MW가 모자랐다. 뉴저지는 주지사 행정명령으로 Tranche 2를 앞당겼다.</p><p>서명된 위원회 명령이 게시되면 프로젝트별 지속시간과 단가가 나온다. 인투알은 그 시점에 컨테이너 수량 규모를 가늠하고, 북미 인증 요건을 갖춘 외함 사양으로 통합사에 접근할 수 있는지 점검한다.</p></div>
+    </article>
+    <article class="card gl">
+      <div class="tags"><span class="tag t-gl">동유럽</span><span class="tag ">프로젝트</span></div>
+      <a class="hl" href="https://www.energyglobal.com/energy-storage/17122026/rpowers-energises-jedwabno-bess-project/" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>R.Power, 폴란드 150MW/300MWh Jedwabno BESS 가압…파이프라인 1.6GW/5.8GWh<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>R.Power가 폴란드 북동부 Jedwabno BESS <b>150MW/300MWh</b>를 가압했다. 폴란드의 계통 연결 유틸리티급 BESS는 누적 약 <b>650MW</b>가 됐다.</li>
+        <li>2026년 2월 첫 공사부터 가압까지 <b>11개월</b>이 걸리지 않았다.</li>
+        <li>중동부유럽 파이프라인은 <b>1.6GW/5.8GWh</b>다. 루마니아 Scornicești 127MW/254MWh가 건설 중이고, 폴란드 2건 550MW/2,200MWh가 2027년 착공 예정이다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.energyglobal.com/energy-storage/17122026/rpowers-energises-jedwabno-bess-project/" target="_blank" rel="noopener noreferrer">Energy Global '26.12.17</a></div>
+      <div class="insight"><b>인투알 시사점</b> — Jedwabno는 2시간 규모지만 2027년 착공 예정인 2건은 550MW/2,200MWh로 4시간이다. 같은 출력에 컨테이너 수량이 늘어나는 방향이다. 11개월 미만 공기는 외함 공급사에 짧은 납기를 요구한다는 뜻이다. 유럽 향 영업에서 폴란드·루마니아를 후보 시장으로 올려 둔다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">2/4 유럽 신흥시장 참고</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>폴란드 유틸리티급 BESS 시장은 초기 단계이고, Jedwabno는 그중 가장 먼저 가동되는 자산 가운데 하나다. 프로젝트 금융은 2026년 6월에 마감됐으며, 당시 폴란드 유틸리티급 BESS 단일 자산 기준 최대 규모였다.</p><p>R.Power는 이 프로젝트를 금융·시공의 표준 모델로 삼아 중동부유럽에서 후속 사업을 전개한다고 밝혔다. 시공 과정에서는 배전사 Energa-Operator와 협력해 지중 고압 케이블 선로를 깔았다.</p><p>같은 권역에서 튀르키예 YESS Power가 루마니아 280MWh 계약을 발표하는 등 발주가 이어지고 있다. 인투알은 이 지역 개발사와 EPC가 어떤 시스템 공급사를 쓰는지 파악해, 통합사 경유 공급 가능성을 검토한다.</p></div>
+    </article>
+    <article class="card gl">
+      <div class="tags"><span class="tag t-gl">아시아</span><span class="tag ">가스발전 병설</span></div>
+      <a class="hl" href="https://www.ess-news.com/2026/12/17/singapores-new-hydrogen-ready-gas-plant-to-add-167-mwh-battery/" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>싱가포르 신규 가스복합 발전소에 167MWh 배터리 병설…Sungrow 공급<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>Sungrow가 PacificLight Power의 670MW CCGT 발전소에 PowerTitan 3.0 <b>167MWh</b>(85.5MVA)를 공급한다. PacificLight가 밝힌 출력은 80MW로 약 2시간 규모다.</li>
+        <li>발전소 사업비는 SGD 1.2 billion이고 상업운전 목표는 <b>2029년</b>이다. 가동 시점부터 수소 30% 혼소가 가능해야 한다.</li>
+        <li>싱가포르 EMA는 현재 약 350MWh의 저장장치를 운영 중이며, 2030년 <b>1GWh 남짓</b> 목표를 업계와 협의하고 있다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.ess-news.com/2026/12/17/singapores-new-hydrogen-ready-gas-plant-to-add-167-mwh-battery/" target="_blank" rel="noopener noreferrer">ess-news.com '26.12.17</a></div>
+      <div class="insight"><b>인투알 시사점</b> — 가스발전기에 배터리를 붙여 응답 속도와 출력 유연성을 높이는 병설 모델이다. 발전소 부지 안에 들어가는 컨테이너는 계통형 단지와 배치·연계 조건이 다르다. 국내 발전사의 복합화력 병설 수요가 생길 때 참고할 사례로 보관한다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">2/4 병설형 레퍼런스</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>Mitsubishi Power는 이 발전소를 싱가포르 최초의 배터리 연계 CCGT로 소개했다. 9월 착공했고 Mitsubishi Power와 Jurong Engineering이 EPC를 맡는다. 배터리는 전력 균형, 예비력 제공, 계통 응답에 쓰인다.</p><p>Sungrow는 이 설비를 싱가포르 최대 독립형 배터리라고 표현했지만 수치와 맞지 않는다. Sembcorp의 Jurong Island 설비가 2023년 200MW/285MWh로 가동된 뒤 326MWh로 증설됐기 때문이다. 납품 시점과 계약 금액은 공개되지 않았다. ENGIE도 5월 벨기에 460MW 가스발전소에 80MW/320MWh 배터리를 착공했다.</p><p>가스발전 소유주가 배터리를 추가하는 흐름은 여러 지역에서 나타난다. 인투알은 발전소 구내 설치를 전제로 한 컨테이너 사양 요구를 정리해, 국내 발전공기업·민간발전사 대상 제안 자료에 반영한다.</p></div>
+    </article>
+    <article class="card gl">
+      <div class="tags"><span class="tag t-gl">독일</span><span class="tag ">수익지표</span></div>
+      <a class="hl" href="https://www.ess-news.com/2026/12/17/german-battery-revenue-drops-38-in-november-as-weak-solar-cuts-spreads/" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>독일 배터리 수익 11월 38% 하락…1~11월 누적은 이미 작년 연간 상회<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>enervis BESS 지수 기준, 11월 독일 2시간 배터리의 달성 가능 수익은 <b>€8,030/MW/월</b>이다. 전월 대비 38% 줄었고 전년 동월보다는 9% 높다.</li>
+        <li>태양광 발전 부진으로 낮 시간 가격이 높게 유지돼 스프레드가 좁아졌다. 일평균 day-ahead 스프레드는 10월보다 <b>14%</b> 줄었다.</li>
+        <li>1~11월 누적은 약 <b>€151,900/MW</b>로 2025년 연간 약 €149,700/MW를 넘었다. 2027년 전망은 연 약 €171,100/MW다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.ess-news.com/2026/12/17/german-battery-revenue-drops-38-in-november-as-weak-solar-cuts-spreads/" target="_blank" rel="noopener noreferrer">ess-news.com '26.12.18</a></div>
+      <div class="insight"><b>인투알 시사점</b> — 월별 변동은 크지만 연간 수익은 유지되고 있어 독일 대형 BESS 투자 결정의 근거는 흔들리지 않았다. 외함 제조사에는 독일 발주가 계절 요인으로 끊기지 않는다는 신호다. 유럽 고객의 투자 여력을 가늠하는 지표로 이 지수를 월 단위로 추적한다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">2/4 유럽 발주 여건 지표</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>이 지수는 1MW/2MWh 배터리가 하루 1.5사이클, 왕복효율 87%, 가용률 97%로 운전한다고 가정한다. 현물 거래, FCR, aFRR 가운데 가장 수익이 높은 전략을 고른다. 11월 day-ahead 평균가는 €237.20/MWh로 10월 €169.27/MWh에서 올랐다.</p><p>밸런싱 가격도 내렸다. FCR 3개월 이동평균은 €16.10/MW/h로 €4.03 하락했다. 최근 12개월 수익은 월평균 약 €13,140/MW였고, 2026년 6월 €18,000이 최고, 2025년 12월 €5,700이 최저였다. 2027년 전망 상향의 주된 요인은 가스 가격 가정을 45% 높인 것이다.</p><p>같은 주에 Luxcara가 니더작센 600MWh 프로젝트의 건축 허가와 EPC 계약을 발표하는 등 독일 발주는 이어지고 있다. 인투알은 독일 향 견적에서 4시간급 프로젝트의 컨테이너 수량과 납기 요구를 확인한다.</p></div>
+    </article>
+  </section>
+  </div>
+  <div class="duo">
+  <div class="plate">
+    <span class="sec">SEC 04</span>
+    <h2>데이터센터 · AI 전력</h2>
+    <span class="plate-note">미국 데이터센터 전력용량 전망이 상향됐고, 전원 아키텍처는 중전압 SST·800VDC 쪽으로 제품화가 진행된다.</span>
+  </div>
+  <section class="cards">
+    <article class="card dc">
+      <div class="tags"><span class="tag t-gl">전력수급</span><span class="tag ">전망</span></div>
+      <a class="hl" href="https://www.goldmansachs.com/insights/articles/how-fast-will-power-capacity-for-us-data-centers-grow" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>Goldman Sachs, 미국 데이터센터 전력용량 2027년 말 92GW…2028년 52GW 추가 전망<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>미국 데이터센터 전력용량은 2026년 8월까지 1년 전보다 <b>12GW</b> 늘었다. 전력수요로는 9GW 증가로, 미국 전체 전력수요 증가분의 3분의 1을 넘는다.</li>
+        <li>2027년 말 용량은 <b>92GW</b>(종전 추정 90GW)로, 1년 전보다 28GW(44%) 증가가 예상된다. 2028년에는 <b>52GW</b>가 추가될 전망이다.</li>
+        <li>데이터센터 평균 전력용량은 2020년 16MW에서 올해 <b>31MW</b>로 늘었고 2028년 49MW로 예상된다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.goldmansachs.com/insights/articles/how-fast-will-power-capacity-for-us-data-centers-grow" target="_blank" rel="noopener noreferrer">Goldman Sachs '26.12.18</a></div>
+      <div class="insight"><b>인투알 시사점</b> — 센터당 용량과 전력밀도가 함께 커지면 전원 모듈과 배터리 인클로저의 단위 용량·열 설계 요구도 올라간다. 전력시장 여유가 줄수록 현장 전원과 배터리 병설 수요가 붙는다. 인투알은 IDC 컨테이너와 배터리 인클로저의 고밀도 대응 사양을 제품 로드맵에 반영한다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">3/4 IDC 전원·인클로저 수요 배경</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>이 추정은 프로젝트 단위 자료에 과거의 계획 대비 실현 비율(할인)을 적용한 것이다. 2022~2025년 연평균의 두 배가 넘는 수요 증가가 이미 나타났고, Goldman Sachs Research는 앞으로 2년간 가속이 이어진다고 본다.</p><p>2028년 추가분 52GW는 2026년 추가분 18GW보다 34GW 많다. 증가분은 신규 센터 수 15.9GW, 전력밀도 상승 9.5GW, 건물 면적 확대 9GW로 나뉜다. 면적과 전력밀도는 2020~2026년 각각 연 약 6% 늘었고, 앞으로는 11%와 14%로 높아질 전망이다.</p><p>분석팀은 미국 전력시장의 여유 용량이 더 줄고 지역 집중이 지속될 것으로 본다. 인투알은 북미 데이터센터 향 전원 모듈·배터리 인클로저 문의에 대비해 랙당 고출력 조건의 방열·배치 설계안을 준비한다.</p></div>
+    </article>
+    <article class="card dc">
+      <div class="tags"><span class="tag t-gl">전원 아키텍처</span><span class="tag ">800VDC</span></div>
+      <a class="hl" href="https://www.datacenterdynamics.com/en/news/eaton-launches-neocore-medium-voltage-solid-state-transformer-system/" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>Eaton, 데이터센터용 중전압 SST 'NeoCore' 상용 출시…2MW·800VDC 대응<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>Eaton이 중전압 솔리드스테이트 변압기(SST) NeoCore를 상용 출시했다. 정격 <b>2MW</b>, 15kV급이며 800VDC를 포함해 최대 <b>1,500VDC</b> 부하를 지원한다.</li>
+        <li>Eaton은 UL 2877 6판 인증을 받은 첫 시스템이라고 밝혔다. 옥내·옥외 설치가 가능하고 노스캐롤라이나 Youngsville 공장에서 생산한다.</li>
+        <li>35kV SST 플랫폼도 개발 중이다. ABB·Vertiv와 DG Matrix·Heron Power 등도 중전압 SST를 발표했다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.datacenterdynamics.com/en/news/eaton-launches-neocore-medium-voltage-solid-state-transformer-system/" target="_blank" rel="noopener noreferrer">datacenterdynamics.com '26.12.18</a> · <a href="https://www.datacenterdynamics.com/en/news/abb-to-invest-200m-to-bolster-european-production-capacity-of-critical-power-infrastructure-including-new-infinitus-dc-portfolio/" target="_blank" rel="noopener noreferrer">datacenterdynamics.com '26.12.18</a></div>
+      <div class="insight"><b>인투알 시사점</b> — 중전압 교류를 전력전자로 직접 DC로 바꾸는 구조가 제품화되면, 옥외형 전원 모듈과 DC 배터리 인클로저의 전압 등급·보호 사양이 달라진다. 인투알은 800VDC 계통을 전제로 한 전원 스키드·배터리 인클로저 설계 요건을 고객사와 사전 확인한다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">2/4 전원 모듈 사양 변화</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>AI 데이터센터는 고밀도 랙에 전력을 공급하기 위해 변환 단계를 줄이는 DC 아키텍처를 검토하고 있다. Eaton은 NeoCore가 계통 고장 시 운전 지속(fault ride-through), AI 부하 평활화, 협조 고장 대응 기능을 갖췄다고 설명한다. 개발 사실은 2025년 7월 처음 공개됐다.</p><p>Eaton은 Infineon에서 SiC 전력소자를 공급받아 아시아·태평양용 SST 2.0 플랫폼에 적용하기로 9월 발표했다. 같은 날 ABB는 유럽 생산능력 확대에 $200 million을 투자한다고 밝혔다. 차단기, 저압 배전반, 중전압 UPS, DC 포트폴리오 Infinitus가 대상이다.</p><p>전원 장비사들이 DC 제품군과 생산능력을 동시에 늘리는 국면이다. 인투알은 옥외 설치형 전원 장비를 담는 인클로저의 수요 가능성을 검토하고, 전원 장비사와의 OEM 협력 기회를 영업 과제로 올린다.</p></div>
+    </article>
+  </section>
+  </div>
+
+  <div class="plate">
+    <span class="sec">SEC 05</span>
+    <h2>오늘의 단신 — 한 줄 브리프</h2>
+    <span class="plate-note">카드 미만 · 알아둘 소식 (출처 링크)</span>
+  </div>
+  <section class="board">
+    <table>
+      <thead><tr><th>구분</th><th colspan="2">단신</th><th>출처</th></tr></thead>
+      <tbody>
+        <tr><td><span class="co-name">기업</span></td><td colspan="2">LG에너지솔루션, 3분기 말 ESS 수주잔고 약 160GWh(1년 전 약 120GWh), ESS 매출 비중 30% 초반. 1~9월 평균 가동률 57.1%, 북미 ESS 생산능력은 올해 말 50GWh 이상에서 내년 70GWh 이상으로 확대 계획.</td><td><a href="https://www.joongangenews.com/news/articleView.html?idxno=571777" target="_blank" rel="noopener noreferrer">중앙이코노미뉴스 12/17</a></td></tr>
+        <tr><td><span class="co-name">기업</span></td><td colspan="2">서부발전, EDF 파워솔루션스와 오만 알카밀2(태양광 1GW + BESS 1,000MWh, 2029년까지 구축) 수주 전략회의를 12/16 태안 본사에서 개최.</td><td><a href="https://www.solartodaymag.com/news/articleView.html?idxno=21338" target="_blank" rel="noopener noreferrer">솔라투데이 12/17</a></td></tr>
+        <tr><td><span class="co-name">정책</span></td><td colspan="2">'영농형 태양광 발전사업의 활성화 및 지원에 관한 법률' 12/17 시행. 에너지공단·농촌진흥청이 MOU를 맺고 시공기준 고도화와 시설원예단지 연계 분산에너지 모델을 추진.</td><td><a href="https://www.energydaily.co.kr/news/articleView.html?idxno=206307" target="_blank" rel="noopener noreferrer">에너지데일리 12/17</a></td></tr>
+        <tr><td><span class="co-name">글로벌</span></td><td colspan="2">튀르키예 YESS Power, 루마니아 Calafat 인근 140MW/280MWh 독립형 BESS 계약. Cubenergy 기술을 적용하며 2027년 6월 가동 예정.</td><td><a href="https://www.ess-news.com/2026/12/17/yess-power-signs-contract-for-280-mwh-romanian-battery-storage-project/" target="_blank" rel="noopener noreferrer">ess-news.com 12/17</a></td></tr>
+        <tr><td><span class="co-name">글로벌</span></td><td colspan="2">Luxcara, 독일 니더작센 Lamspringe에 150MW·600MWh급 BESS 건설. EPC는 Belectric, 계통 연결은 2027년 4분기 예정.</td><td><a href="https://www.ess-news.com/2026/12/17/luxcara-is-building-a-600-mwh-battery-storage-system-in-lower-saxony/" target="_blank" rel="noopener noreferrer">ess-news.com 12/17</a></td></tr>
+        <tr><td><span class="co-name">글로벌</span></td><td colspan="2">미 연방정부, 12/16 수입 배터리·BESS 대상 Section 232 국가안보 조사에 대한 의견수렴 공고. 아연계 장주기 업체 Eos Energy 관련 기사 본문에서 확인.</td><td><a href="https://www.tradingview.com/news/marketbeat:9f10207af094b:0-eos-energy-is-down-nearly-90-can-its-battery-business-power-a-recovery-in-2027/" target="_blank" rel="noopener noreferrer">TradingView 12/18</a></td></tr>
+        <tr><td><span class="co-name">데이터센터</span></td><td colspan="2">Entergy Louisiana, Meta의 최대 5GW Hyperion 캠퍼스용 가스발전소 7기 승인 획득. 합계 5.2GW, 건설비 약 $15 billion이며 비용은 Meta가 전액 부담.</td><td><a href="https://www.datacenterdynamics.com/en/news/entergy-louisiana-secures-approval-for-seven-natural-gas-plants-to-power-metas-5gw-hyperion-data-center-campus-in-richland-parish/" target="_blank" rel="noopener noreferrer">datacenterdynamics.com 12/17</a></td></tr>
+        <tr><td><span class="co-name">데이터센터</span></td><td colspan="2">IDC 조사(미국 운영사 153곳): 75%가 향후 24개월 냉각 설비투자 증가를 예상. 50~100kW 랙 운영 비중은 24%에서 2028년 48%로 전망되며, 72%가 프리팹(모듈형) 인프라에 관심이 있거나 사용 중.</td><td><a href="https://www.contractingbusiness.com/industry-news/news/55425789/ai-data-centers-drive-demand-for-liquid-cooling-and-energy-efficiency" target="_blank" rel="noopener noreferrer">Contracting Business 12/17</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <div class="plate">
+    <span class="sec">SEC 06</span>
+    <h2>To-Do &amp; 전략 제언</h2>
+    <span class="plate-note">레이더: 지표① 4차 BESS 중앙계약시장 공고 시점(내년 상반기)과 12차 전기본 물량 — 외함 발주 총량의 기준선. 지표② 전력시장운영규칙의 가격 비중(50% 이상) 개정 움직임 — 비가격 평가 확대 여부. 지표③ 미국 Section 232 수입 배터리·BESS 조사 의견수렴 — 북미 향 공급 조건의 변수. 지표④ 뉴저지 Tranche 2 위원회 명령 게시 — 프로젝트별 MWh와 단가 공개.</span>
+  </div>
+  <section class="todo">
+    <div class="todo-item">
+      <span class="prio p1">P1 긴급</span>
+      <div class="t-body"><b>4차 BESS 중앙계약시장 대비 접촉 리스트 작성</b><p>3차 낙찰 14개 사업의 사업자·EPC와 미낙찰 입찰자(입찰 5,485MW 중 선정 1,194MW)를 리스트업한다. 비가격 '화재 및 설비안전성' 항목에 대응하는 외함 안전 사양 자료를 내년 상반기 공고 전에 배포할 수 있게 준비한다.</p></div>
+      <span class="owner">영업팀 / 기술팀</span>
+    </div>
+    <div class="todo-item">
+      <span class="prio p2">P2 중요</span>
+      <div class="t-body"><b>한전KDN 컨소시엄·SK온 물량 외함 견적 타진</b><p>한양전공(EPC)에 평창·함양·영덕 4개 선로 16MW·80MWh의 외함 사양과 발주 일정을 문의한다. SK온 셀이 들어가는 2·3차 낙찰 사업(누적 823MW)의 컨테이너 공급 구조도 확인한다.</p></div>
+      <span class="owner">영업팀 / 견적 담당</span>
+    </div>
+    <div class="todo-item">
+      <span class="prio p3">P3 검토</span>
+      <div class="t-body"><b>800VDC·대용량 셀 대응 설계 검토</b><p>데이터센터 800VDC 전원 아키텍처용 옥외 전원 모듈·배터리 인클로저 요건을 정리한다. 320Ah급 대용량 LFP 셀 적용 시 랙·컨테이너 설계 변경 범위도 함께 검토한다.</p></div>
+      <span class="owner">기술팀 / 상품기획</span>
+    </div>
+  </section>
+
+  <div class="comment">
+    <h3>STRATEGY COMMENT · 오늘의 전략 코멘트</h3>
+    오늘의 중심은 국내다. 전력거래소가 4차 중앙계약시장의 물량 확대를 예고했고, 3차에서 드러난 변수는 가격이 아니라 계통 연계였다. 접속 변전소 문제로 낙찰 결과가 바뀐 만큼, 4차에서는 준공 가능성을 입증하는 사업자가 유리해진다. 외함 공급사도 납기와 안전 사양으로 그 입증에 기여해야 한다. 가격 비중 50점은 규칙 개정 없이는 바뀌지 않으므로 원가 압박은 계속된다. 대신 비가격 50점 안의 화재·설비안전성과 산업·경제 기여도가 인투알이 점수를 보탤 수 있는 영역이다. 해외에서는 뉴저지의 COD 페널티와 폴란드의 11개월 미만 공기가 모두 납기를 요구한다. 데이터센터 쪽은 센터당 용량과 전력밀도 상승, DC 아키텍처 전환이 인클로저 사양을 바꾸는 방향으로 작용한다. 연말까지는 4차 대비 접촉 리스트와 안전 사양 자료를 먼저 완성한다.
+  </div>
+
+  
+
+  <div class="duo">
+    <div class="plate">
+      <span class="sec">SEC 07</span>
+      <h2>에디터 스포트라이트 &amp; 오늘의 지식</h2>
+      <span class="plate-note">오늘의 1편씩 — 지난 회차는 아래 &#39;지난 호 목록&#39;에서</span>
+    </div>
+    <section class="cards">
+    <article class="card policy">
+      <div class="tags"><span class="tag ">스포트라이트</span><span class="tag t-gl">미국 LFP</span></div>
+      <a class="hl" href="https://v.daum.net/v/0sHs6kwayh" target="_blank" rel="noopener noreferrer" title="원문 보기">
+        <h3>AMPC 35달러의 시한 — 미국산 LFP ESS의 가격 압박이 외함·랙으로 내려오는 구조<span class="ext">↗</span></h3>
+      </a>
+      <ul class="summary">
+        <li>미국 AMPC는 셀 kWh당 <b>35달러</b>다. 2030년부터 단계적으로 줄어 2031년 <b>17.5달러</b>, 2033년부터는 없어진다.</li>
+        <li>ACEA 추산 LFP 셀 제조원가는 미국 89유로, 중국 49유로/kWh로 미국이 약 82% 높다. 격차 약 <b>43.5달러</b>가 AMPC 35달러를 웃돈다.</li>
+        <li>블룸버그NEF는 올해 미국산 배터리를 쓴 현지 ESS 구축 단가가 중국산 수입 대비 <b>17%</b> 비쌌다고 분석했다. 맥킨지는 소재 조달비 격차를 kWh당 약 7달러, 전체 생산비 차이의 40~50%로 본다.</li>
+        <li>삼성SDI는 AMPC 축소분을 반영한 가격 협의를 진행 중이다. 현재 273Ah 셀보다 약 17% 큰 <b>320Ah급</b> 양산을 내년 상반기에 추진한다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://v.daum.net/v/0sHs6kwayh" target="_blank" rel="noopener noreferrer">Daum(블로터) '26.12.15</a> — 분석 코너는 신선도 창 대신 기준일 명시(기준일 2026.12.15 보도)</div>
+      <div class="insight"><b>에디터의 결론</b> — 세액공제가 줄면 셀 제조사는 그 부담을 판매가 인상과 원가 절감으로 나눠 흡수할 수밖에 없다. 판매가를 올리면 중국산과의 격차가 벌어지므로, 절감 압력은 셀 밖의 시스템 구성품인 외함·랙으로 번질 수 있다. 한편 대용량 셀은 같은 용량에 들어가는 셀과 부품 수를 줄이므로 랙·컨테이너 재설계 수요를 만든다. 인투알은 320Ah급 셀 대응 랙 설계와 원가 절감안을 먼저 들고 가는 쪽이 유리하다.</div>
+      <div class="impact">
+        <span class="lab">인투알 영향도</span>
+        <span class="soc"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><span class="cap"></span></span>
+        <span class="val">3/4 북미 향 사양·단가 구조 변화</span>
+      </div>
+      <div class="art-detail" style="display:none"><p>삼성SDI는 2030년부터 줄어드는 생산세액공제를 반영해 고객사와 장기 공급가격을 협의하고 있다. 공급가격과 다른 비용이 그대로라면 2031년에는 감소분을 메우기 위해 셀 제조원가를 kWh당 17.5달러 낮춰야 한다. 미국 정부가 중국산 배터리에 고율 관세를 매기는데도 ESS 구축 비용은 여전히 중국산이 낮다.</p><p>격차의 뿌리는 소재다. IEA 자료로 2024년 세계 LFP 양극재와 셀 생산의 98% 이상이 중국에 집중됐고, 삼성SDI에 양극재를 공급할 엘앤에프의 본격 공급은 내년부터다. 중국 고션은 12/11 일리노이 맨테노 공장에서 첫 LFP 셀 라인 가동 행사를 열어 셀 제조까지 현지화했다. 삼성SDI는 10월 스타플러스에너지에서 ESS용 LFP 셀 양산을 시작했고, 신규 수주 60GWh 이상으로 2028년까지 풀가동 물량을 확보했다.</p><p>삼성SDI의 해법은 생산량 확대로 고정비를 낮추고, 셀 용량을 키우고, 소재비를 줄이는 것이다. 외함 제조사에는 두 갈래의 영향이 온다. 하나는 시스템 단가 인하 요구이고, 다른 하나는 셀 규격 변경에 따른 랙·컨테이너 설계 변경이다. 인투알은 대용량 셀 기준의 랙 적재 설계와 부품 수 절감 효과를 수치로 정리해 셀 제조사·통합사 미팅에 쓴다.</p></div>
+    </article>
+    <article class="card kr">
+      <div class="tags"><span class="tag t-kr">지식 #106</span><span class="tag ">기초 과정</span></div>
+      <h3 style="margin:2px 0 10px; font-size:16.5px; line-height:1.45;">UL 9540A와 대형 화재시험(LSFT) — '옆 컨테이너로 번지는가'를 묻는 시험</h3>
+      <ul class="summary">
+        <li><b>구조</b>: UL 9540A는 배터리 열폭주가 났을 때 화재와 열이 주변으로 확산하는 정도를 평가하는 북미 ESS 시험 표준이다. 대형 화재시험(LSFT)은 실제 화재 상황을 가정해 사고가 인접 배터리 컨테이너로 번지는지 확인한다.</li>
+        <li><b>숫자 감각</b>: SK온 사례의 판정 포인트는 두 가지였다. 인접 컨테이너 내부 셀의 열폭주 발생 여부와 컨테이너 내부 온도의 기준 충족 여부다. 열은 전달됐지만 인접 셀 열폭주는 없었다.</li>
+        <li><b>왜 중요한가</b>: 시험 대상이 셀 단품이 아니라 컨테이너 단위다. 열을 장시간에 걸쳐 분산 방출해 열방출률 급등을 억제하는 설계가 결과를 좌우했다. 외함·컨테이너 제조사의 설계 영역이 곧 시험 성적이 된다.</li>
+        <li><b>국내 연결</b>: BESS 중앙계약시장은 비가격 50점 안에 '화재 및 설비안전성' 항목을 둔다. 비가격 평가지표별 배점의 <b>40% 미만</b>이면 평가 대상에서 제외된다.</li>
+      </ul>
+      <div class="src">출처 <a href="https://www.polinews.co.kr/news/articleView.html?idxno=751017" target="_blank" rel="noopener noreferrer">폴리뉴스 '26.12.17</a> · <a href="http://www.e-platform.net/news/articleView.html?idxno=108015" target="_blank" rel="noopener noreferrer">에너지플랫폼뉴스 '26.12.17</a> · <b>다음 강 예고 — #107 중앙계약시장 비가격평가 6개 항목과 계통연계(사설변전소) 요건 읽기</b></div>
+      <div class="insight"><b>실무 연결</b> — 고객이 '9540A 대응 되느냐'고 물으면 셀 성적서가 아니라 컨테이너 간 전파 방지 설계를 묻는 것으로 이해해야 한다. 견적 단계에서 열 방출 경로와 인접 컨테이너 조건을 어떻게 설계했는지 자료로 답할 수 있어야 한다. 시험 기준 충족이 모든 운영 환경의 안전을 뜻하지는 않으므로 설치 후 관리 조건도 함께 제시한다. <b>오늘의 용어 3개</b>: UL 9540A(열폭주 시 화재·열 확산 평가 표준) · LSFT(인접 컨테이너 전파 여부를 보는 대형 화재시험) · 열방출률(단위 시간당 방출되는 열량, 급등 억제가 설계 목표).</div>
+    </article>
+    </section>
+  </div>
+
+  <div class="arch-bar">
+    <span class="txt"><b>지난 호가 궁금하신가요?</b> 이전 스포트라이트 · 지식 전편과 지난 지면을 게시판에서 다시 보실 수 있습니다.</span>
+    <a href="https://intorsales2-ux.github.io/ess-briefing/list.html">📚 지난 호 목록 열기</a>
+  </div>
+
+  <div class="plate">
+    <span class="sec">SEC 08</span>
+    <h2>주간 코너</h2>
+    <span class="plate-note">매주 금요일 — 한 주 지면 돌아보기</span>
+  </div>
+  <section class="wk" id="qz" aria-labelledby="wk-qz-t">
+    <div class="wk-head"><span class="wk-day">매주 금요일</span><span class="wk-no">주간 퀴즈</span></div>
+    <h3 id="wk-qz-t">이번 주 지면, 다 보셨나요? — 5문제</h3>
+    <p class="wk-lead">이번 주(12/14~12/18) 지면에서 출제했습니다. <b class="self">자체 확인용</b>이며, 점수는 어디에도 저장·전송되지 않고 이 화면에서만 보입니다.</p>
+    <div class="qz-top"><span class="qz-prog" id="qz-prog">문제 1 / 5</span><span class="qz-dots" id="qz-dots" aria-hidden="true"></span></div>
+    <div id="qz-body"></div>
+    <noscript><p class="wk-lead">퀴즈는 웹 브라우저에서 지면을 열면 풀 수 있습니다.</p></noscript>
+  </section>
+<script>
+/* 주간 퀴즈 — 자체 확인용(점수 저장·전송 없음) */
+(function(){
+  var QZ = [{"day": "월 12/14 · 제2026-348호", "url": "https://intorsales2-ux.github.io/ess-briefing/archive/2026-12-14.html", "q": "미 상무부가 공개한 배터리·ESS 232조 조사에서, 세액공제 공급망 요건을 충족한 제품은 232조 관세와 관련해 어떻게 다뤄지나요?", "o": ["두 제도는 별개여서 자동 면제되지 않는다", "조사 대상이 셀뿐이라 완성 시스템은 무관하다", "요건을 충족하면 232조 관세가 자동으로 면제된다", "한국산은 이미 예외 대상으로 확정됐다"], "a": 0, "ex": "지면은 세액공제 요건 충족과 232조 관세가 별개 제도라고 밝혔습니다. 조사 범위에 완성 저장 시스템·PCS·BMS까지 들어가므로 북미향 외함·컨테이너의 품목 분류와 원산지를 따로 점검해야 합니다."}, {"day": "화 12/15 · 제2026-349호", "url": "https://intorsales2-ux.github.io/ess-briefing/archive/2026-12-15.html", "q": "SK온 ESS의 UL 9540A 대형 화재 시험(LSFT)에서 확인된 결과는 무엇인가요?", "o": ["스프링클러가 작동해 진화된 덕분에 기준을 충족했다", "인접 컨테이너 셀의 열폭주가 없었고 내부 온도도 기준을 충족했다", "인접 컨테이너 셀에서 열폭주가 발생해 재시험이 결정됐다", "셀 단품 시험만 통과하고 컨테이너 시험은 하지 않았다"], "a": 1, "ex": "판정 단위가 셀이 아니라 컨테이너여서 인접 컨테이너로의 확산 여부가 합격을 갈랐습니다. 컨테이너 간 확산 억제 설계가 북미 수주의 전제 조건으로 굳어지고 있어 외함 구조가 곧 시험 성적이 됩니다."}, {"day": "수 12/16 · 제2026-350호", "url": "https://intorsales2-ux.github.io/ess-briefing/archive/2026-12-16.html", "q": "KT가 전국 전화국 약 3,500곳에 대해 추진한다고 밝힌 계획은 무엇인가요?", "o": ["올해 안에 전국에서 AI 엣지 상용 서비스를 시작한다", "전원·냉각을 모듈형 유닛으로 설치해 AI 엣지 거점으로 전환한다", "전화국 부지를 ESS 중앙계약시장 사업지로 입찰한다", "전화국을 매각하고 대형 데이터센터 한 곳으로 통합한다"], "a": 1, "ex": "KT는 전원과 광망이 갖춰진 전화국에 전원·냉각을 모듈형 유닛으로 넣고 내년 시범 실증을 시작합니다. 국내에서도 IDC용 컨테이너·전원 모듈 인클로저 접점이 열린다는 의미입니다."}, {"day": "목 12/17 · 제2026-351호", "url": "https://intorsales2-ux.github.io/ess-briefing/archive/2026-12-17.html", "q": "3차 ESS 중앙계약시장 최종 확정 과정에서 사업지 2곳이 교체된 직접적인 원인은 무엇인가요?", "o": ["배터리 대형 화재 시험 불합격", "12차 전기본 확정에 따른 물량 축소", "무주 변전소의 접속 설비(베이) 부족", "입찰 가격 담합 적발"], "a": 2, "ex": "무주 변전소의 베이 부족으로 우선협상 결과가 바뀌어 삼성SDI 물량이 줄고 SK온 물량이 늘었습니다. 낙찰 뒤에도 접속 여건에 따라 배터리·PCS 공급사가 바뀌므로 외함·랙 견적 대상을 다시 정렬해야 합니다."}, {"day": "금 12/18 · 제2026-352호", "url": "https://intorsales2-ux.github.io/ess-briefing/archive/2026-12-18.html", "q": "전력거래소가 12월 17일 세미나에서 4차 BESS 중앙계약시장에 대해 밝힌 내용은 무엇인가요?", "o": ["물량을 3차의 절반 수준으로 줄인다", "가격 평가를 없애고 비가격 100점으로 바꾼다", "내년 상반기에 개설하고 물량이 상당량 늘어난다", "4차 시장 개설을 무기한 연기한다"], "a": 2, "ex": "전력거래소는 4차 시장을 내년 상반기에 열고 물량을 상당량 늘리겠다고 밝혔습니다. 국내 외함·컨테이너 발주 풀이 커지는 만큼, 계통 연계와 화재·설비안전성 검증 대응이 수주의 변수가 됩니다."}];
+  var box = document.getElementById('qz-body'); if (!box) return;
+  var dots = document.getElementById('qz-dots'), prog = document.getElementById('qz-prog');
+  var idx = 0, picks = [];
+  function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function paintDots(){
+    var h = '';
+    for (var i = 0; i < QZ.length; i++){
+      var c = i < picks.length ? (picks[i] === QZ[i].a ? 'ok' : 'no') : (i === idx ? 'cur' : '');
+      h += '<i class="' + c + '"></i>';
+    }
+    dots.innerHTML = h;
+  }
+  function show(){
+    var q = QZ[idx];
+    prog.textContent = '문제 ' + (idx + 1) + ' / ' + QZ.length;
+    paintDots();
+    var h = '<div class="qz-src">출제: ' + esc(q.day) + '</div><div class="qz-q">' + esc(q.q) + '</div><div class="qz-opts">';
+    for (var i = 0; i < q.o.length; i++) h += '<button type="button" data-i="' + i + '">' + esc(q.o[i]) + '</button>';
+    h += '</div><div class="qz-fb" id="qz-fb" role="status" aria-live="polite" hidden></div>';
+    box.innerHTML = h;
+    var btns = box.querySelectorAll('.qz-opts button');
+    for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', pick);
+  }
+  function pick(e){
+    var q = QZ[idx], i = parseInt(e.currentTarget.getAttribute('data-i'), 10);
+    picks.push(i);
+    var btns = box.querySelectorAll('.qz-opts button');
+    for (var b = 0; b < btns.length; b++){
+      btns[b].disabled = true;
+      if (b === q.a) btns[b].className = 'ok';
+      else if (b === i) btns[b].className = 'no';
+    }
+    var fb = document.getElementById('qz-fb');
+    fb.hidden = false;
+    fb.innerHTML = '<b>' + (i === q.a ? '정답입니다.' : '아쉽습니다. 정답은 “' + esc(q.o[q.a]) + '”입니다.') + '</b> ' + esc(q.ex)
+      + ' <a href="' + q.url + '" target="_blank" rel="noopener noreferrer">해당 호 다시 보기</a>'
+      + '<div><button type="button" class="qz-next" id="qz-next">' + (idx < QZ.length - 1 ? '다음 문제' : '결과 보기') + '</button></div>';
+    paintDots();
+    var nx = document.getElementById('qz-next');
+    nx.addEventListener('click', function(){ idx++; if (idx < QZ.length) show(); else end(); });
+    nx.focus({preventScroll: true});
+  }
+  function end(){
+    var s = 0, miss = [];
+    for (var i = 0; i < QZ.length; i++){ if (picks[i] === QZ[i].a) s++; else miss.push(QZ[i]); }
+    prog.textContent = '완료';
+    paintDots();
+    var msg = s === QZ.length ? '이번 주 지면을 꼼꼼히 보셨습니다.' : (s * 2 >= QZ.length ? '핵심은 잡으셨습니다.' : '놓친 호를 한 번 훑어보시면 좋겠습니다.');
+    var h = '<div class="qz-end"><div class="score" id="qz-score">' + s + ' <small>/ ' + QZ.length + '</small></div><div class="qz-msg">' + msg + '</div>';
+    if (miss.length){
+      h += '<div class="qz-miss">다시 볼 호: ';
+      for (var m = 0; m < miss.length; m++) h += '<a href="' + miss[m].url + '" target="_blank" rel="noopener noreferrer">' + esc(miss[m].day) + '</a>' + (m < miss.length - 1 ? ' · ' : '');
+      h += '</div>';
+    }
+    h += '<div class="qz-self">자체 확인용 점수입니다. 어디에도 저장·전송되지 않으며 이 화면에서만 보입니다.</div>'
+       + '<button type="button" class="qz-next" id="qz-again">다시 풀기</button></div>';
+    box.innerHTML = h;
+    document.getElementById('qz-again').addEventListener('click', function(){ idx = 0; picks = []; show(); });
+  }
+  show();
+})();
+</script>
+
+  <div class="plate">
+    <span class="sec">SEC 09</span>
+    <h2>주가 · 공시 보드</h2>
+    <span class="plate-note">종가 및 전일·전월·전년 대비 — 발행 시세 스크립트 기입(<!--STAMP-->기준 2026-12-17 종가<!--/STAMP-->) · 오른쪽 열은 확인된 주요 기사·공시(클릭 시 원문 이동)</span>
+  </div>
+  <section class="board" style="background:transparent;border:0;padding:0">
+    <div class="qgrid">
+      <div class="qsec">KOREA — 셀 · 소재</div>
+      <div class="qcard"><div class="nm"><span>LG에너지솔루션</span><span class="tk">KRX 373220</span></div><div class="px"><!--S373220:PX-->358,500원<!--/S373220:PX--></div><div class="dd"><span><!--S373220:D1--><span style="color:#60a5fa; font-weight:700">▼ 0.28%</span><!--/S373220:D1--></span><span><!--S373220:M1--><span style="color:#f87171; font-weight:700">▲ 17.35%</span><!--/S373220:M1--></span><span><!--S373220:Y1--><span style="color:#60a5fa; font-weight:700">▼ 13.72%</span><!--/S373220:Y1--></span></div><div class="nx">설명회: ESS 4.6배 · 목표 90GWh</div></div>
+      <div class="qcard"><div class="nm"><span>삼성SDI</span><span class="tk">KRX 006400</span></div><div class="px"><!--S006400:PX-->474,500원<!--/S006400:PX--></div><div class="dd"><span><!--S006400:D1--><span style="color:#60a5fa; font-weight:700">▼ 2.27%</span><!--/S006400:D1--></span><span><!--S006400:M1--><span style="color:#f87171; font-weight:700">▲ 6.63%</span><!--/S006400:M1--></span><span><!--S006400:Y1--><span style="color:#f87171; font-weight:700">▲ 60.85%</span><!--/S006400:Y1--></span></div><div class="nx">2Q 2,038억 — 7분기 만 흑자</div></div>
+      <div class="qcard"><div class="nm"><span>SK이노베이션</span><span class="tk">KRX 096770</span></div><div class="px"><!--S096770:PX-->91,600원<!--/S096770:PX--></div><div class="dd"><span><!--S096770:D1--><span style="color:#f87171; font-weight:700">▲ 0.77%</span><!--/S096770:D1--></span><span><!--S096770:M1--><span style="color:#60a5fa; font-weight:700">▼ 11.07%</span><!--/S096770:M1--></span><span><!--S096770:Y1--><span style="color:#60a5fa; font-weight:700">▼ 17.10%</span><!--/S096770:Y1--></span></div><div class="nx">SK온 2Q 8,218억 흑자</div></div>
+      <div class="qcard"><div class="nm"><span>에코프로비엠</span><span class="tk">KRX 247540</span></div><div class="px"><!--S247540:PX-->99,000원<!--/S247540:PX--></div><div class="dd"><span><!--S247540:D1--><span style="color:#f87171; font-weight:700">▲ 1.23%</span><!--/S247540:D1--></span><span><!--S247540:M1--><span style="color:#f87171; font-weight:700">▲ 16.88%</span><!--/S247540:M1--></span><span><!--S247540:Y1--><span style="color:#60a5fa; font-weight:700">▼ 40.29%</span><!--/S247540:Y1--></span></div><div class="nx">ESS용 LFP 양극재 전환 관전</div></div>
+      <div class="qsec">KOREA — 전력기기 · EPC</div>
+      <div class="qcard"><div class="nm"><span>효성중공업</span><span class="tk">KRX 298040</span></div><div class="px"><!--S298040:PX-->2,189,000원<!--/S298040:PX--></div><div class="dd"><span><!--S298040:D1--><span style="color:#f87171; font-weight:700">▲ 2.91%</span><!--/S298040:D1--></span><span><!--S298040:M1--><span style="color:#f87171; font-weight:700">▲ 32.99%</span><!--/S298040:M1--></span><span><!--S298040:Y1--><span style="color:#f87171; font-weight:700">▲ 14.61%</span><!--/S298040:Y1--></span></div><div class="nx">2Q 2,643억 분기 최대 · 잔고 17.5조</div></div>
+      <div class="qcard"><div class="nm"><span>HD현대일렉트릭</span><span class="tk">KRX 267260</span></div><div class="px"><!--S267260:PX-->551,000원<!--/S267260:PX--></div><div class="dd"><span><!--S267260:D1--><span style="color:#f87171; font-weight:700">▲ 4.16%</span><!--/S267260:D1--></span><span><!--S267260:M1--><span style="color:#f87171; font-weight:700">▲ 45.57%</span><!--/S267260:M1--></span><span><!--S267260:Y1--><span style="color:#60a5fa; font-weight:700">▼ 32.97%</span><!--/S267260:Y1--></span></div><div class="nx">변압기 슈퍼사이클 — 북미 수주</div></div>
+      <div class="qcard"><div class="nm"><span>LS일렉트릭</span><span class="tk">KRX 010120</span></div><div class="px"><!--S010120:PX-->151,300원<!--/S010120:PX--></div><div class="dd"><span><!--S010120:D1--><span style="color:#f87171; font-weight:700">▲ 2.79%</span><!--/S010120:D1--></span><span><!--S010120:M1--><span style="color:#f87171; font-weight:700">▲ 33.19%</span><!--/S010120:M1--></span><span><!--S010120:Y1--><span style="color:#f87171; font-weight:700">▲ 59.60%</span><!--/S010120:Y1--></span></div><div class="nx">배전 · ESS PCS 라인업</div></div>
+      <div class="qcard"><div class="nm"><span>한화</span><span class="tk">KRX 000880</span></div><div class="px"><!--S000880:PX-->90,800원<!--/S000880:PX--></div><div class="dd"><span><!--S000880:D1--><span style="color:#f87171; font-weight:700">▲ 1.00%</span><!--/S000880:D1--></span><span><!--S000880:M1--><span style="color:#f87171; font-weight:700">▲ 28.79%</span><!--/S000880:M1--></span><span><!--S000880:Y1--><span style="color:#60a5fa; font-weight:700">▼ 15.11%</span><!--/S000880:Y1--></span></div><div class="nx">한화솔루션 — 국내 ESS SI</div></div>
+      <div class="qsec">GLOBAL — 셀 · SI</div>
+      <div class="qcard"><div class="nm"><span>Tesla</span><span class="tk">NASDAQ TSLA</span></div><div class="px"><!--STSLA:PX-->$376.03<!--/STSLA:PX--></div><div class="dd"><span><!--STSLA:D1--><span style="color:#f87171; font-weight:700">▲ 3.43%</span><!--/STSLA:D1--></span><span><!--STSLA:M1--><span style="color:#60a5fa; font-weight:700">▼ 1.07%</span><!--/STSLA:M1--></span><span><!--STSLA:Y1--><span style="color:#60a5fa; font-weight:700">▼ 19.52%</span><!--/STSLA:Y1--></span></div><div class="nx">2Q 저장 13.5GWh · $31.4억</div></div>
+      <div class="qcard"><div class="nm"><span>Fluence Energy</span><span class="tk">NASDAQ FLNC</span></div><div class="px"><!--SFLNC:PX-->$6.23<!--/SFLNC:PX--></div><div class="dd"><span><!--SFLNC:D1--><span style="color:#60a5fa; font-weight:700">▼ 0.48%</span><!--/SFLNC:D1--></span><span><!--SFLNC:M1--><span style="color:#f87171; font-weight:700">▲ 52.70%</span><!--/SFLNC:M1--></span><span><!--SFLNC:Y1--><span style="color:#60a5fa; font-weight:700">▼ 66.45%</span><!--/SFLNC:Y1--></span></div><div class="nx">우드맥 SI 톱10</div></div>
+      <div class="qcard"><div class="nm"><span>Sungrow</span><span class="tk">SZSE 300274</span></div><div class="px"><!--S300274:PX-->¥66.69<!--/S300274:PX--></div><div class="dd"><span><!--S300274:D1--><span style="color:#60a5fa; font-weight:700">▼ 1.01%</span><!--/S300274:D1--></span><span><!--S300274:M1--><span style="color:#60a5fa; font-weight:700">▼ 9.82%</span><!--/S300274:M1--></span><span><!--S300274:Y1--><span style="color:#60a5fa; font-weight:700">▼ 60.65%</span><!--/S300274:Y1--></span></div><div class="nx">우드맥 첫 SI 랭킹 1위 — 연 100GW</div></div>
+      <div class="qcard"><div class="nm"><span>CATL</span><span class="tk">HKEX 3750</span></div><div class="px"><!--S3750:PX-->HK$302.80<!--/S3750:PX--></div><div class="dd"><span><!--S3750:D1--><span style="color:#f87171; font-weight:700">▲ 1.75%</span><!--/S3750:D1--></span><span><!--S3750:M1--><span style="color:#60a5fa; font-weight:700">▼ 17.45%</span><!--/S3750:M1--></span><span><!--S3750:Y1--><span style="color:#60a5fa; font-weight:700">▼ 40.74%</span><!--/S3750:Y1--></span></div><div class="nx">셀 1위 BYD에 내줘</div></div>
+    </div>
+  </section>
+
+  <p class="foot-note">
+    <b>보고서 도구 사용법:</b> 기사 제목 왼쪽의 네모를 체크하면 오른쪽 아래에 <b>보고서 버튼</b>이 나타납니다 — 누르면 선택 기사만 담긴 보고서 창이 열리고, 창 안의 &#39;인쇄 / PDF 저장&#39;으로 파일화하세요. (도구는 브라우저 열람 전용 · 팝업 차단 시 허용 필요)<br>
+    <b>모니터링 소스:</b> Google 뉴스 검색(한국판 · 영어판) · 해외 전문매체 직접 구독 · 전력거래소 공지 · 환율·주가 시세<br>
+    본 리포트는 공개 기사·공고를 수집·요약한 내부 참고 자료입니다. 원문 확인을 권장하며, 투자 판단의 근거로 사용할 수 없습니다. 주가 보드의 종가·등락은 발행 시세 스크립트(stock_board.py)가 확정 종가로 계산해 기입하며, &#39;—&#39;는 기입 전 상태입니다. 추정·임의 시세는 전 판형 금지. © 인투알 영업팀, 내부용
+  </p>
+
+</div>
+<style>
+.art-check{width:15px;height:15px;border:1px solid #33414f;border-radius:4px;background:transparent;cursor:pointer;flex-shrink:0;accent-color:#4dd0a4;margin:4px 8px 0 0;vertical-align:top}
+.card.picked{outline:2px solid #4dd0a4; outline-offset:2px}
+.float-btn{position:fixed;bottom:1.4rem;right:1.4rem;z-index:200;display:none;gap:8px;align-items:center}
+.float-btn.visible{display:flex}
+.report-btn{background:#4dd0a4;color:#07130d;border:none;padding:.6rem 1.15rem;border-radius:24px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(77,208,164,.35);display:flex;align-items:center;gap:.45rem}
+.report-btn:hover{transform:translateY(-2px)}
+.sel-count{background:rgba(0,0,0,.25);border-radius:12px;padding:.12rem .5rem;font-size:11px}
+</style>
+
+<div class="float-btn" id="floatBtn">
+  <button class="report-btn" id="btnReport">📄 선택 기사 보고서 <span class="sel-count" id="selCount">0</span></button>
+</div>
+
+<script>
+(function(){
+  var sel = new Set(), seq = 0;
+  var cards = document.querySelectorAll('article.card');
+  cards.forEach(function(c){
+    var id = 'a' + (seq++); c.dataset.rid = id;
+    var h = c.querySelector('h3'); if (!h) return;
+    var cb = document.createElement('input');
+    cb.type='checkbox'; cb.className='art-check'; cb.title='보고서에 담기';
+    h.insertBefore(cb, h.firstChild);
+    var link = cb.closest('a');
+    if (link) link.addEventListener('click', function(e){
+      if (e.target.classList && e.target.classList.contains('art-check')) e.preventDefault();
+    });
+    cb.addEventListener('click', function(e){ e.stopPropagation(); });
+    cb.addEventListener('change', function(){
+      this.checked ? sel.add(id) : sel.delete(id);
+      c.classList.toggle('picked', this.checked);
+      document.getElementById('selCount').textContent = sel.size;
+      document.getElementById('floatBtn').classList.toggle('visible', sel.size > 0);
+    });
+  });
+  function txt(el){ return el ? el.textContent.replace(/\u2197/g,'').trim() : ''; }
+  function issueLine(){
+    var b = document.querySelector('.issue b'); var d = document.querySelector('.issue');
+    var date = d ? (d.innerHTML.split('<br>')[1]||'').replace(/<[^>]+>/g,'').trim() : '';
+    return (b ? txt(b) : '') + (date ? ' · ' + date : '');
+  }
+  document.getElementById('btnReport').addEventListener('click', function(){
+    var ps = Array.prototype.filter.call(cards, function(c){ return sel.has(c.dataset.rid); });
+    if (!ps.length) { alert('기사를 먼저 선택해주세요.'); return; }
+    var logo = document.querySelector('img.logo'); var logoSrc = logo ? logo.src : '';
+    var now = new Date();
+    var body = ps.map(function(c, i){
+      var tags = Array.prototype.map.call(c.querySelectorAll('.tags .tag'), txt).join(' · ');
+      var a = c.querySelector('a.hl'); var url = a ? a.getAttribute('href') : '';
+      var det = c.querySelector('.art-detail');
+      var sum = c.querySelector('.summary'); var ins = c.querySelector('.insight');
+      var src = c.querySelector('.src'); var val = c.querySelector('.impact .val');
+      var main;
+      if (det) {
+        main = '<div style="font-size:13px;color:#222;line-height:1.85;">' + det.innerHTML + '</div>';
+      } else {
+        main = (sum ? '<ul style="font-size:12.8px;color:#222;line-height:1.75;margin:0 0 10px 18px;padding:0;">' + sum.innerHTML + '</ul>' : '');
+      }
+      return '<div style="margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid #e6e6e6;page-break-inside:avoid;">'
+        + '<div style="font-size:11px;font-weight:700;color:#8a6d1d;letter-spacing:.05em;margin-bottom:7px;">' + tags + (val ? ' <span style="color:#888;">| ' + txt(val) + '</span>' : '') + '</div>'
+        + '<h3 style="font-size:17px;font-weight:700;color:#111;line-height:1.5;margin:0 0 8px;">' + String(i+1).padStart(2,'0') + '.&nbsp; ' + txt(c.querySelector('h3')) + '</h3>'
+        + (url ? '<div style="font-size:10.5px;color:#888;margin-bottom:12px;">🔗 원문: <a href="' + url + '" style="color:#8a6d1d;word-break:break-all;">' + url + '</a></div>' : '')
+        + main
+        + (ins ? '<div style="font-size:12.5px;color:#222;line-height:1.7;background:#f7f5ef;padding:12px 14px;border-radius:6px;border-left:4px solid #c9a02a;margin-top:12px;">' + ins.innerHTML + '</div>' : '')
+        + (src ? '<div style="font-size:10.5px;color:#777;margin-top:9px;">' + src.innerHTML + '</div>' : '')
+        + '</div>';
+    }).join('');
+    var toc = ps.map(function(c){ return '<li>' + txt(c.querySelector('h3')) + '</li>'; }).join('');
+    var w = window.open('', '_blank', 'width=980,height=820');
+    if (!w) { alert('팝업이 차단됐습니다. 주소창의 팝업 허용을 눌러주세요.'); return; }
+    w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>인투알 ESS 브리핑 — 선택 기사 상세 보고서</title>'
+      + '<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:13px;color:#111;background:#fff;padding:44px;max-width:860px;margin:0 auto}a{color:#8a6d1d}p{margin:0 0 11px}.no-print{margin-bottom:22px;display:flex;gap:10px}@media print{.no-print{display:none!important}body{padding:20px}}</style></head><body>'
+      + '<div class="no-print"><button onclick="window.print()" style="background:#0e1720;color:#fff;border:none;padding:10px 24px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;">🖨️ 인쇄 / PDF 저장</button>'
+      + '<button onclick="window.close()" style="background:#eee;color:#333;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;">✕ 닫기</button></div>'
+      + '<div style="display:flex;align-items:center;gap:14px;background:#0e1720;border-radius:10px;padding:16px 20px;margin-bottom:12px;">'
+      + (logoSrc ? '<img src="' + logoSrc + '" style="height:40px;">' : '')
+      + '<div><div style="font-size:21px;font-weight:900;color:#fff;">선택 기사 상세 보고서</div>'
+      + '<div style="font-size:11px;color:#9aa4b2;margin-top:3px;">' + issueLine() + ' · 출력 ' + now.toLocaleString('ko-KR') + ' · 선택 ' + ps.length + '건 · © 인투알 영업팀, 내부용</div></div></div>'
+      + '<ol style="font-size:11.5px;color:#444;margin:0 0 26px 18px;">' + toc + '</ol>'
+      + body
+      + '<div style="font-size:10px;color:#999;border-top:1px solid #ddd;padding-top:10px;">본 보고서의 상세 본문은 에디터가 원문 기사·공시를 바탕으로 작성한 해설이며, 원문 전문의 복제가 아닙니다. 정확한 사실 확인은 각 기사의 원문 링크를 이용해 주세요.</div>'
+      + '</body></html>');
+    w.document.close();
+  });
+})();
+</script>
+
+</body>
+</html>
